@@ -11,7 +11,7 @@ import java.util.Scanner;
  */
 import java.util.Scanner;
 
-public class Obligatorio1 {
+public class Sistema {
 
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
