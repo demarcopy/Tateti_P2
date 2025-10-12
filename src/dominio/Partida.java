@@ -42,7 +42,7 @@ public class Partida {
         return valido;
     }
     
-    public void empiezaJuego(){
+    public void empiezaJuego(Jugador jugadorUno, Jugador jugadorDos){
         System.out.println("Comenzando partida....");
         System.out.println("Ingrese la accion a realizar: ");
         String accion = in.nextLine();

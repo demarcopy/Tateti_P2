@@ -59,20 +59,11 @@ public class Interfaz {
                     System.out.println("Comienzo de partida común seleccionado.");
                     // Lógica de partida común
                     imprimirListaJugadoresRegistrados();
-                    jugadoresSeleccionados();
+                    Jugador [] jugadoresPartida = jugadoresSeleccionados();
                     
-                    juego.empiezaJuego();
+                    juego.empiezaJuego(jugadoresPartida[0], jugadoresPartida[1]);
                     
-                    //X Termina y pierde
-                    // H Brinda ayuda
-                    // B Se incluyen los titulos en los bordes
-                    // N no incluye bordes en tablero
-                    // T Confirmacion y empate
-                    
-                    
-                
-                    
-                    break;
+                    break;  
 
                 case 3:
                     System.out.println("Continuación de partida seleccionado.");
@@ -145,7 +136,8 @@ public class Interfaz {
         
     }
  
-    public void jugadoresSeleccionados(){
+    public Jugador[] jugadoresSeleccionados(){
+        Jugador[] jugadoresSeleccionados= new Jugador[2];
         System.out.println("Seleccione dos jugadores para comenzar la partida:");    
         System.out.println("Indique el numero del primer jugador:");    
         int jugador1 = in.nextInt();
@@ -156,12 +148,17 @@ public class Interfaz {
         in.nextLine(); // limpiar buffer
         
         Jugador jugadorNumeroUno = sys.getListaJugadores().get(jugador1 - 1);
+        jugadoresSeleccionados[0] = jugadorNumeroUno;
         Jugador jugadorNumeroDos = sys.getListaJugadores().get(jugador2 - 1);
+        jugadoresSeleccionados[1] = jugadorNumeroDos;
+
           
         System.out.println("Jugadores seleccionados: " + jugadorNumeroUno.getNombre() + " " + jugadorNumeroDos.getNombre());
         
         juego.setJugadorPartida(sys.getListaJugadores().get(jugador1-1));
-        juego.setJugadorPartida(sys.getListaJugadores().get(jugador2-1));       
+        juego.setJugadorPartida(sys.getListaJugadores().get(jugador2-1));
+        
+        return jugadoresSeleccionados;
     }
     
 
