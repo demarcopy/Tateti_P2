@@ -1,20 +1,22 @@
-package obligatorio1;
+package programa;
 import java.util.Scanner;
 import dominio.Sistema;
+import dominio.Jugador;
 
 public class Interfaz {
     private final Sistema sys;
     
+    
+    Scanner in = new Scanner(System.in);
     public Interfaz(Sistema sys) {
         this.sys = sys;
         menu();
     }    
     
     public void menu() {
-        Scanner in = new Scanner(System.in);
+
         int opcion = 0;
         System.setOut(new java.io.PrintStream(System.out, true, java.nio.charset.StandardCharsets.UTF_8));
-
 
         do {
             System.out.println("=====================================");
@@ -48,7 +50,7 @@ public class Interfaz {
             switch (opcion) {
                 case 1:
                     System.out.println("Registrar jugador seleccionado.");
-                    // Lógica de registro
+                    registrarJugador();
                     break;
 
                 case 2:
@@ -86,4 +88,27 @@ public class Interfaz {
     }
 
 
+    public boolean jugadorRegistrado(String unNombre){
+        boolean existe = false;
+        for(int i = 0; i < sys.getListaJugadores().size() && !existe; i++){
+            String jugador = sys.getListaJugadores().get(i);
+            if(jugador.equals(unNombre)){
+                existe = true;
+            }
+        
+        }
+        return existe;
+    }
+    
+    public void registrarJugador(){
+        System.out.println("Ingrese el nombre del jugador a registrar");
+        String nombre = in.nextLine();
+    
+        if(jugadorRegistrado(nombre)){
+            System.out.println("El jugador ingresado ya existe");
+        }else{
+            sys.registrarJugador(nombre);
+            System.out.println("Jugador registrado");
+        }    
+    }
 }

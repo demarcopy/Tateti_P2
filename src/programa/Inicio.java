@@ -1,5 +1,5 @@
 
-package obligatorio1;
+package programa;
 
 import dominio.Sistema;
 
