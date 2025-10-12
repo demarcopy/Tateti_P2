@@ -3,17 +3,21 @@ import java.util.Scanner;
 import dominio.Sistema;
 import dominio.Jugador;
 import dominio.Partida;
+import dominio.Tablero;
 import java.util.ArrayList;
 
 public class Interfaz {
     private final Sistema sys;
     private Partida juego = new Partida();
+    private Tablero tablero = new Tablero();
     
     
     Scanner in = new Scanner(System.in);
     public Interfaz(Sistema sys) {
         this.sys = sys;
         menu();
+        tablero.generarTablero();
+        tablero.mostrarTablero();        
     }    
     
     public void menu() {
@@ -60,9 +64,9 @@ public class Interfaz {
                     // Lógica de partida común
                     imprimirListaJugadoresRegistrados();
                     Jugador [] jugadoresPartida = jugadoresSeleccionados();
-                    
-                    juego.empiezaJuego(jugadoresPartida[0], jugadoresPartida[1]);
-                    
+                    tablero.generarTablero();
+                    tablero.mostrarTablero();
+                    juego.empiezaJuego(jugadoresPartida[0], jugadoresPartida[1]);                  
                     break;  
 
                 case 3:

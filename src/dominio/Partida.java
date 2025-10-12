@@ -46,6 +46,7 @@ public class Partida {
         System.out.println("Comenzando partida....");
         System.out.println("Ingrese la accion a realizar: ");
         String accion = in.nextLine();
+        Tablero tab = new Tablero();
         
         this.setPartidaActiva();
         
@@ -66,12 +67,18 @@ public class Partida {
 
             case "B":
                 System.out.println("Bordes en los titulos");
-                //Metodo en Partida que controle esto            
+                //Metodo en Partida que controle esto  
+                tab.setBordes(true);
+                tab.mostrarTablero();
+                
                 break;
 
             case "N":
                 System.out.println("Sin bordes en los titulos");
-                //Metodo en Partida que controle esto            
+                //Metodo en Partida que controle esto      
+                tab.setBordes(false);
+                tab.mostrarTablero();
+
                  break;
 
             case "T":
@@ -79,7 +86,6 @@ public class Partida {
                 //Metodo en Partida que controle esto    
                 this.setPartidaActiva();
                 break;
-
 
             default:
                 //Validar jugada           
