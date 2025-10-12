@@ -1,19 +1,16 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package obligatorio1;
 import java.util.Scanner;
+import dominio.Sistema;
 
-/**
- *
- * @author mauro
- */
-import java.util.Scanner;
-
-public class Sistema {
-
-    public static void main(String[] args) {
+public class Interfaz {
+    private final Sistema sys;
+    
+    public Interfaz(Sistema sys) {
+        this.sys = sys;
+        menu();
+    }    
+    
+    public void menu() {
         Scanner in = new Scanner(System.in);
         int opcion = 0;
         System.setOut(new java.io.PrintStream(System.out, true, java.nio.charset.StandardCharsets.UTF_8));
@@ -87,4 +84,6 @@ public class Sistema {
 
         in.close();
     }
+
+
 }
