@@ -58,6 +58,10 @@ public class Interfaz {
                     System.out.println("Comienzo de partida común seleccionado.");
                     // Lógica de partida común
                     imprimirListaJugadoresRegistrados();
+                    jugadoresSeleccionados();
+                    
+                
+                    
                     break;
 
                 case 3:
@@ -120,9 +124,25 @@ public class Interfaz {
         
         for(int i = 0; i < jugadoresRegistrados.size(); i++){
             String nombre = jugadoresRegistrados.get(i);
-            System.out.println("Jugador"+ " - " + i+1 + " " + nombre);
+            System.out.println("Jugador"+ " - " + (i+1) + " " + nombre);
         }
         
     }
+ 
+    public void jugadoresSeleccionados(){
+        System.out.println("Seleccione dos jugadores para comenzar la partida:");    
+        System.out.println("Indique el numero del primer jugador:");    
+        int jugador1 = in.nextInt();
+        in.nextLine(); // limpiar buffer
+
+        System.out.println("Indique el numero del segundo jugador:");    
+        int jugador2 = in.nextInt();
+        in.nextLine(); // limpiar buffer
+        
+        
+        System.out.println("Jugadores seleccionados: " + sys.getListaJugadores().get(jugador1 - 1)+ " " + sys.getListaJugadores().get(jugador2 - 1));
+        
+    }
+    
     
 }
