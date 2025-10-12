@@ -2,10 +2,12 @@ package programa;
 import java.util.Scanner;
 import dominio.Sistema;
 import dominio.Jugador;
+import dominio.Partida;
 import java.util.ArrayList;
 
 public class Interfaz {
     private final Sistema sys;
+    private Partida juego = new Partida();
     
     
     Scanner in = new Scanner(System.in);
@@ -60,6 +62,15 @@ public class Interfaz {
                     imprimirListaJugadoresRegistrados();
                     jugadoresSeleccionados();
                     
+                    empiezaJuego();
+                    
+                    //X Termina y pierde
+                    // H Brinda ayuda
+                    // B Se incluyen los titulos en los bordes
+                    // N no incluye bordes en tablero
+                    // T Confirmacion y empate
+                    
+                    
                 
                     
                     break;
@@ -92,7 +103,6 @@ public class Interfaz {
 
         in.close();
     }
-
 
     public boolean jugadorRegistrado(String unNombre){
         boolean existe = false;
@@ -149,9 +159,82 @@ public class Interfaz {
         Jugador jugadorNumeroUno = sys.getListaJugadores().get(jugador1 - 1);
         Jugador jugadorNumeroDos = sys.getListaJugadores().get(jugador2 - 1);
           
-        System.out.println("Jugadores seleccionados: " + jugadorNumeroUno.getNombre() + " " + jugadorNumeroDos.getNombre() );
+        System.out.println("Jugadores seleccionados: " + jugadorNumeroUno.getNombre() + " " + jugadorNumeroDos.getNombre());
         
+        juego.setJugadorPartida(sys.getListaJugadores().get(jugador1-1));
+        juego.setJugadorPartida(sys.getListaJugadores().get(jugador2-1));       
     }
     
-    
+    public void empiezaJuego(){
+        System.out.println("Comenzando partida....");
+        System.out.println("Ingrese la accion a realizar: ");
+        String accion = in.nextLine();
+        
+        juego.setPartidaActiva();
+        
+        while(juego.getPartidaActiva()){
+
+                   
+            switch (accion.toUpperCase()) {
+                
+            case "X":
+                System.out.println("Fin del juego - Pierde");
+                //Metodo en Partida que controle esto
+
+                juego.setPartidaActiva();
+                break;
+            case "H":
+                System.out.println("Brinda ayuda");
+                //Metodo en Partida que controle esto            
+                break;
+
+            case "B":
+                System.out.println("Bordes en los titulos");
+                //Metodo en Partida que controle esto            
+                break;
+
+            case "N":
+                System.out.println("Sin bordes en los titulos");
+                //Metodo en Partida que controle esto            
+                 break;
+
+            case "T":
+                System.out.println("Confirmacion y empate");
+                //Metodo en Partida que controle esto    
+                juego.setPartidaActiva();
+                break;
+
+
+            default:
+                //Validar jugada           
+                if(juego.jugadaValida(accion)){
+                    //Logica de jugada
+                    
+                    //Cambio de jugador.
+                System.out.println("Ingrese una nuega jugada:");
+                
+                }else{
+                System.out.println("Ingrese una jugada valida:");
+
+                }
+            } 
+
+            accion = in.nextLine();
+       
+        if(!juego.getPartidaActiva()){
+            //La logica del juego terminado iria aca- ganadores etc.
+            System.out.println("Juego terminado, el ganador es x");
+        }  
+            
+            
+            
+        }
+        
+                
+
+         
+
+        
+    }
+        
 }
