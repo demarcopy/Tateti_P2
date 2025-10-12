@@ -97,8 +97,8 @@ public class Interfaz {
     public boolean jugadorRegistrado(String unNombre){
         boolean existe = false;
         for(int i = 0; i < sys.getListaJugadores().size() && !existe; i++){
-            String jugador = sys.getListaJugadores().get(i);
-            if(jugador.equals(unNombre)){
+            Jugador jugador = sys.getListaJugadores().get(i);
+            if(jugador.getNombre().equals(unNombre)){
                 existe = true;
             }
         
@@ -113,18 +113,25 @@ public class Interfaz {
         if(jugadorRegistrado(nombre)){
             System.out.println("El jugador ingresado ya existe");
         }else{
-            sys.registrarJugador(nombre);            
+            System.out.println("Ingrese la edad del jugador:");  
+            int edad = in.nextInt();
+            in.nextLine(); // limpiar buffer            
+            
+            Jugador nuevoJugador = new Jugador(nombre,edad);
+            sys.registrarJugador(nuevoJugador);            
             System.out.println("Jugador registrado");
         }    
     }
     
     public void imprimirListaJugadoresRegistrados(){
-        ArrayList<String>jugadoresRegistrados = sys.getListaJugadores();
+        ArrayList<Jugador>jugadoresRegistrados = sys.getListaJugadores();
         System.out.println("La lista de jugadores registrados es:");
         
         for(int i = 0; i < jugadoresRegistrados.size(); i++){
-            String nombre = jugadoresRegistrados.get(i);
-            System.out.println("Jugador"+ " - " + (i+1) + " " + nombre);
+            String nombre = jugadoresRegistrados.get(i).getNombre();
+            int numero = jugadoresRegistrados.get(i).getNumero();
+            
+            System.out.println("Jugador"+ " - " + numero + " " + nombre);
         }
         
     }
@@ -139,8 +146,10 @@ public class Interfaz {
         int jugador2 = in.nextInt();
         in.nextLine(); // limpiar buffer
         
-        
-        System.out.println("Jugadores seleccionados: " + sys.getListaJugadores().get(jugador1 - 1)+ " " + sys.getListaJugadores().get(jugador2 - 1));
+        Jugador jugadorNumeroUno = sys.getListaJugadores().get(jugador1 - 1);
+        Jugador jugadorNumeroDos = sys.getListaJugadores().get(jugador2 - 1);
+          
+        System.out.println("Jugadores seleccionados: " + jugadorNumeroUno.getNombre() + " " + jugadorNumeroDos.getNombre() );
         
     }
     
