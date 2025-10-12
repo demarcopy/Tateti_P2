@@ -1,6 +1,7 @@
 package dominio;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class Sistema {
     private final ArrayList<String> registroJugadores;
@@ -11,7 +12,7 @@ public class Sistema {
     }
     
     public void ordenarListaRegistroJugadores(){
-        //Logica para ordenar jugadores
+        Collections.sort(registroJugadores);
     }
     
     public ArrayList<String> getListaJugadores(){
@@ -20,5 +21,6 @@ public class Sistema {
     
     public void registrarJugador(String unJugador){
         registroJugadores.add(unJugador);
+        ordenarListaRegistroJugadores();
     }
 }

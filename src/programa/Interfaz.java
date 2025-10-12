@@ -2,6 +2,7 @@ package programa;
 import java.util.Scanner;
 import dominio.Sistema;
 import dominio.Jugador;
+import java.util.ArrayList;
 
 public class Interfaz {
     private final Sistema sys;
@@ -56,6 +57,7 @@ public class Interfaz {
                 case 2:
                     System.out.println("Comienzo de partida común seleccionado.");
                     // Lógica de partida común
+                    imprimirListaJugadoresRegistrados();
                     break;
 
                 case 3:
@@ -107,8 +109,20 @@ public class Interfaz {
         if(jugadorRegistrado(nombre)){
             System.out.println("El jugador ingresado ya existe");
         }else{
-            sys.registrarJugador(nombre);
+            sys.registrarJugador(nombre);            
             System.out.println("Jugador registrado");
         }    
     }
+    
+    public void imprimirListaJugadoresRegistrados(){
+        ArrayList<String>jugadoresRegistrados = sys.getListaJugadores();
+        System.out.println("La lista de jugadores registrados es:");
+        
+        for(int i = 0; i < jugadoresRegistrados.size(); i++){
+            String nombre = jugadoresRegistrados.get(i);
+            System.out.println("Jugador"+ " - " + i+1 + " " + nombre);
+        }
+        
+    }
+    
 }
