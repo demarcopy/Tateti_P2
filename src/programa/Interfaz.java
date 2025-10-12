@@ -17,7 +17,6 @@ public class Interfaz {
     }    
     
     public void menu() {
-
         int opcion = 0;
         System.setOut(new java.io.PrintStream(System.out, true, java.nio.charset.StandardCharsets.UTF_8));
 
@@ -62,7 +61,7 @@ public class Interfaz {
                     imprimirListaJugadoresRegistrados();
                     jugadoresSeleccionados();
                     
-                    empiezaJuego();
+                    juego.empiezaJuego();
                     
                     //X Termina y pierde
                     // H Brinda ayuda
@@ -165,76 +164,5 @@ public class Interfaz {
         juego.setJugadorPartida(sys.getListaJugadores().get(jugador2-1));       
     }
     
-    public void empiezaJuego(){
-        System.out.println("Comenzando partida....");
-        System.out.println("Ingrese la accion a realizar: ");
-        String accion = in.nextLine();
-        
-        juego.setPartidaActiva();
-        
-        while(juego.getPartidaActiva()){
 
-                   
-            switch (accion.toUpperCase()) {
-                
-            case "X":
-                System.out.println("Fin del juego - Pierde");
-                //Metodo en Partida que controle esto
-
-                juego.setPartidaActiva();
-                break;
-            case "H":
-                System.out.println("Brinda ayuda");
-                //Metodo en Partida que controle esto            
-                break;
-
-            case "B":
-                System.out.println("Bordes en los titulos");
-                //Metodo en Partida que controle esto            
-                break;
-
-            case "N":
-                System.out.println("Sin bordes en los titulos");
-                //Metodo en Partida que controle esto            
-                 break;
-
-            case "T":
-                System.out.println("Confirmacion y empate");
-                //Metodo en Partida que controle esto    
-                juego.setPartidaActiva();
-                break;
-
-
-            default:
-                //Validar jugada           
-                if(juego.jugadaValida(accion)){
-                    //Logica de jugada
-                    
-                    //Cambio de jugador.
-                System.out.println("Ingrese una nuega jugada:");
-                
-                }else{
-                System.out.println("Ingrese una jugada valida:");
-
-                }
-            } 
-
-            accion = in.nextLine();
-       
-        if(!juego.getPartidaActiva()){
-            //La logica del juego terminado iria aca- ganadores etc.
-            System.out.println("Juego terminado, el ganador es x");
-        }  
-            
-            
-            
-        }
-        
-                
-
-         
-
-        
-    }
-        
 }

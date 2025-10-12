@@ -6,7 +6,6 @@ public class Tablero {
     public Tablero() {
         tablero = new String[9][12];
 
-
     }    
     
     
