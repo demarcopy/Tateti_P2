@@ -7,11 +7,9 @@ public class Tablero {
     private int alto = 3;    // altura de cada casillero
     private int ancho = 2;   // ancho de cada casillero   
     private boolean bordes = false;
-    
-    
-    public Tablero() {
-        tableroPartida = new String[13][19];
 
+    public Tablero() {
+        tableroPartida = new String[13][19]; // tamaño fijo según alto y ancho
     }  
     
     public String[][] getTablero(){
@@ -43,27 +41,53 @@ public class Tablero {
         return tableroPartida;
     }
     
-    
     public void mostrarTablero() {
-        if(this.bordes){  
-            for (int i = 0; i < tableroPartida.length; i++) {
-                for (int j = 0; j < tableroPartida[0].length; j++) {
-                    System.out.print(tableroPartida[i][j]);
-                }
-                System.out.println(); 
-            }            
-        }else{
-            for (int i = 0; i < tableroPartida.length; i++) {
-                for (int j = 0; j < tableroPartida[0].length; j++) {
-                    System.out.print(tableroPartida[i][j]);
-                }
-                System.out.println();
-            }              
-        }
-        
-
+        for (int i = 0; i < tableroPartida.length; i++) {
+            for (int j = 0; j < tableroPartida[0].length; j++) {
+                System.out.print(tableroPartida[i][j]);
+            }
+            System.out.println(); 
+        }            
     }
 
+    // ===================== Métodos para agregar fichas =====================
+    public void agregarFichaBlanca(String codigo) {
+        dibujarFicha(codigo, "○");
+    }
     
+    public void agregarFichaNegra(String codigo) {
+        dibujarFicha(codigo, "●");
+    }
     
+    private void dibujarFicha(String codigo, String simbolo) {
+        if (codigo.length() != 3) return;
+        
+        // Fila: A=0, B=1, C=2
+        char filaChar = Character.toUpperCase(codigo.charAt(0));
+        int filaCelda = filaChar - 'A';
+        
+        // Columna: '1'-'6' -> 0-5
+        int colCelda = Character.getNumericValue(codigo.charAt(1)) - 1;
+        
+        // Orientación: C o D
+        char orient = Character.toUpperCase(codigo.charAt(2));
+        boolean reflejada = orient == 'D';
+        
+        int filaInicio = filaCelda * (alto + 1) + 1;
+        int colInicio = colCelda * (ancho + 1) + 1;
+        int centro = (ancho) / 2;
+        
+        for (int k = 0; k < alto; k++) {
+            int filaReal = filaInicio + k;
+            int colReal;
+            
+            if (reflejada) {
+                colReal = (k == 1) ? colInicio + centro : colInicio;
+            } else {
+                colReal = (k == 1) ? colInicio : colInicio + centro;
+            }
+            
+            tableroPartida[filaReal][colReal] = simbolo;
+        }
+    }
 }

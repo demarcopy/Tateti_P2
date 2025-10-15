@@ -64,8 +64,13 @@ public class Interfaz {
                     // Lógica de partida común
                     imprimirListaJugadoresRegistrados();
                     Jugador [] jugadoresPartida = jugadoresSeleccionados();
-                    tablero.generarTablero();
-                    tablero.mostrarTablero();
+                    Tablero t = new Tablero();
+                    t.generarTablero();
+                    t.agregarFichaBlanca("A1C"); // ficha blanca en A1 orientación C
+                    t.agregarFichaNegra("B1D"); // ficha negra en B1 orientación D
+                    t.mostrarTablero();
+
+                    
                     juego.empiezaJuego(jugadoresPartida[0], jugadoresPartida[1]);                  
                     break;  
 
