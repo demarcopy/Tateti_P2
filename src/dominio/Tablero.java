@@ -60,17 +60,18 @@ public class Tablero {
     }
     
     private void dibujarFicha(String codigo, String simbolo) {
-        if (codigo.length() != 3) return;
+        if (codigo.length() != 3) return;//tendriamos que retornar un mensaje de error?
         
         // Fila: A=0, B=1, C=2
         char filaChar = Character.toUpperCase(codigo.charAt(0));
-        int filaCelda = filaChar - 'A';
+        int filaCelda = filaChar - 'A';//Si se ingresa un caracter distinto a A, B o C deberia dar mensaje de error y pedir jugada nuevamente
+        
         
         // Columna: '1'-'6' -> 0-5
-        int colCelda = Character.getNumericValue(codigo.charAt(1)) - 1;
+        int colCelda = Character.getNumericValue(codigo.charAt(1)) - 1;// Si no esta entre 1 y 6 deberia dar mensaje de error y pedir jugada nuevamente
         
         // Orientación: C o D
-        char orient = Character.toUpperCase(codigo.charAt(2));
+        char orient = Character.toUpperCase(codigo.charAt(2));// Si no es C o D deberia dar mensaje de error y pedir jugada nuevamente
         boolean reflejada = orient == 'D';
         
         int filaInicio = filaCelda * (alto + 1) + 1;
@@ -80,14 +81,18 @@ public class Tablero {
         for (int k = 0; k < alto; k++) {
             int filaReal = filaInicio + k;
             int colReal;
-            
-            if (reflejada) {
-                colReal = (k == 1) ? colInicio + centro : colInicio;
+
+            if ((reflejada && k == 1) || (!reflejada && k != 1)) {
+            // Cuando está reflejada y es la fila del medio
+            // o cuando no está reflejada y NO es la fila del medio
+            colReal = colInicio + centro;
             } else {
-                colReal = (k == 1) ? colInicio : colInicio + centro;
+            // En los otros casos
+            colReal = colInicio;
             }
-            
-            tableroPartida[filaReal][colReal] = simbolo;
-        }
+
+    tableroPartida[filaReal][colReal] = simbolo;
+}
+
     }
 }

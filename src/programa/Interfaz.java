@@ -62,13 +62,26 @@ public class Interfaz {
                 case 2:
                     System.out.println("Comienzo de partida común seleccionado.");
                     // Lógica de partida común
+                    Jugador nuevoJugador = new Jugador("Mauro",25);
+                    sys.registrarJugador(nuevoJugador);
+                    Jugador nuevoJugador2 = new Jugador("Rodrigo",25);
+                    sys.registrarJugador(nuevoJugador2);
                     imprimirListaJugadoresRegistrados();
                     Jugador [] jugadoresPartida = jugadoresSeleccionados();
                     Tablero t = new Tablero();
                     t.generarTablero();
-                    t.agregarFichaBlanca("A1C"); // ficha blanca en A1 orientación C
-                    t.agregarFichaNegra("B1D"); // ficha negra en B1 orientación D
-                    t.mostrarTablero();
+                    boolean alguienGano=false;
+                    while (!alguienGano) {
+                        System.out.println("Ingrese jugada de "+ jugadoresPartida[0].getNombre());
+                        String jugada = in.nextLine();
+                        t.agregarFichaBlanca(jugada); // ficha blanca 
+                        t.mostrarTablero();
+                        System.out.println("Ingrese jugada de "+ jugadoresPartida[1].getNombre());
+                        jugada = in.nextLine();
+                        t.agregarFichaNegra(jugada); // ficha negra 
+                        t.mostrarTablero();
+                    }
+                    
 
                     
                     juego.empiezaJuego(jugadoresPartida[0], jugadoresPartida[1]);                  

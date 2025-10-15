@@ -93,7 +93,7 @@ public class Partida {
                     //Logica de jugada
                     
                     //Cambio de jugador.
-                System.out.println("Ingrese una nuega jugada:");
+                System.out.println("Ingrese una nueva jugada:");
                 
                 }else{
                 System.out.println("Ingrese una jugada valida:");
