@@ -36,22 +36,29 @@ public class Partida {
     
     public boolean jugadaValida(String unaJugada){
         boolean valido = false;
-        if(unaJugada.length() == 3 ){
+        char primero = unaJugada.charAt(0);
+        char segundo = unaJugada.charAt(1);
+        char tercero = unaJugada.charAt(2);
+
+        if((unaJugada.length() == 3) &&(primero=='A'|| primero=='B'|| primero=='C')&&((segundo >= '1') && (segundo <= '6'))&&(tercero=='C'|| tercero=='D')){
             valido = true;
         }
         return valido;
     }
     
-    public void empiezaJuego(Jugador jugadorUno, Jugador jugadorDos){
-        System.out.println("Comenzando partida....");
-        System.out.println("Ingrese la accion a realizar: ");
-        String accion = in.nextLine();
-        Tablero tab = new Tablero();
+    public void empiezaJuego(Jugador jugadorUno, Jugador jugadorDos, Tablero t){
         
+       // Tablero tab = new Tablero();
+        Jugador j=jugadorUno;
+        t.generarTablero();
+        boolean alguienGano=false;
         this.setPartidaActiva();
+        System.out.println("Comenzando partida....");
         
         while(this.getPartidaActiva()){
-               
+            
+            System.out.println("\nJugador "+ j.getNombre() + " ingrese su comando:");
+            String accion = in.nextLine();   
             switch (accion.toUpperCase()) {
                 
             case "X":
@@ -68,16 +75,16 @@ public class Partida {
             case "B":
                 System.out.println("Bordes en los titulos");
                 //Metodo en Partida que controle esto  
-                tab.setBordes(true);
-                tab.mostrarTablero();
+                t.setBordes(true);
+                t.mostrarTablero();
                 
                 break;
 
             case "N":
                 System.out.println("Sin bordes en los titulos");
                 //Metodo en Partida que controle esto      
-                tab.setBordes(false);
-                tab.mostrarTablero();
+                t.setBordes(false);
+                t.mostrarTablero();
 
                  break;
 
@@ -89,11 +96,24 @@ public class Partida {
 
             default:
                 //Validar jugada           
-                if(this.jugadaValida(accion)){
-                    //Logica de jugada
-                    
-                    //Cambio de jugador.
-                System.out.println("Ingrese una nueva jugada:");
+                if(this.jugadaValida(accion.toUpperCase())){
+                    //System.out.println("Ingrese jugada de "+ jugadorUno.getNombre());
+                    //String jugada = in.nextLine();
+                    if (j==jugadorUno) {
+                        t.agregarFichaBlanca(accion); // ficha blanca 
+                        t.mostrarTablero();
+                        j=jugadorDos;
+                    }else{
+                        t.agregarFichaNegra(accion); // ficha blanca 
+                        t.mostrarTablero();
+                        j=jugadorUno;
+                        
+                        
+                        //System.out.println("Ingrese jugada de "+ jugadorDos.getNombre());
+                        //jugada = in.nextLine();
+                        //t.agregarFichaNegra(jugada); // ficha negra 
+                        //t.mostrarTablero();
+                    }
                 
                 }else{
                 System.out.println("Ingrese una jugada valida:");
@@ -101,7 +121,7 @@ public class Partida {
                 }
             } 
 
-            accion = in.nextLine();
+            //accion = in.nextLine();
        
         if(!this.getPartidaActiva()){
             //La logica del juego terminado iria aca- ganadores etc.

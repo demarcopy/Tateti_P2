@@ -69,22 +69,7 @@ public class Interfaz {
                     imprimirListaJugadoresRegistrados();
                     Jugador [] jugadoresPartida = jugadoresSeleccionados();
                     Tablero t = new Tablero();
-                    t.generarTablero();
-                    boolean alguienGano=false;
-                    while (!alguienGano) {
-                        System.out.println("Ingrese jugada de "+ jugadoresPartida[0].getNombre());
-                        String jugada = in.nextLine();
-                        t.agregarFichaBlanca(jugada); // ficha blanca 
-                        t.mostrarTablero();
-                        System.out.println("Ingrese jugada de "+ jugadoresPartida[1].getNombre());
-                        jugada = in.nextLine();
-                        t.agregarFichaNegra(jugada); // ficha negra 
-                        t.mostrarTablero();
-                    }
-                    
-
-                    
-                    juego.empiezaJuego(jugadoresPartida[0], jugadoresPartida[1]);                  
+                    juego.empiezaJuego(jugadoresPartida[0], jugadoresPartida[1],t);                  
                     break;  
 
                 case 3:
