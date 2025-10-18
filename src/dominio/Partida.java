@@ -76,7 +76,7 @@ public class Partida {
                 System.out.println("Bordes en los titulos");
                 //Metodo en Partida que controle esto  
                 t.setBordes(true);
-                t.mostrarTablero();
+                t.mostrarTablero(t.getBordes());
                 
                 break;
 
@@ -84,7 +84,7 @@ public class Partida {
                 System.out.println("Sin bordes en los titulos");
                 //Metodo en Partida que controle esto      
                 t.setBordes(false);
-                t.mostrarTablero();
+                t.mostrarTablero(t.getBordes());
 
                  break;
 
@@ -105,34 +105,32 @@ public class Partida {
                                t.limpiarFicha(accion);
                                t.agregarFichaBlanca(accion); // ficha blanca
                                t.agregarEnMatrizJugadas(accion, j);
-                               t.mostrarTablero();
+                               t.mostrarTablero(t.getBordes());
                                j=jugadorDos;                               
                             }else{
-                                System.out.println("El otro jugador ya jugo en esta celda");
+                                System.out.println("Jugada Invalida: El otro jugador ya jugo en esta celda");
                             }   
                         }else{
                             t.agregarFichaBlanca(accion); // ficha blanca
                             t.agregarEnMatrizJugadas(accion, j);
-                            t.mostrarTablero();
+                            t.mostrarTablero(t.getBordes());
                             j=jugadorDos;                           
                         }
-                        
-
                     }else{
                        if(t.celdaYaOcupada(accion)){
                             if(t.jugadorCeldaValido(accion, j)){
                                t.limpiarFicha(accion);
                                t.agregarFichaNegra(accion); // ficha blanca
                                t.agregarEnMatrizJugadas(accion, j);
-                               t.mostrarTablero();
+                               t.mostrarTablero(t.getBordes());
                                j=jugadorUno;                              
                             }else{
-                                System.out.println("El otro jugador ya jugo en esta celda");
+                                System.out.println("Jugada Invalida: El otro jugador ya jugo en esta celda");
                             }   
                         }else{
                             t.agregarFichaNegra(accion); // ficha blanca
                             t.agregarEnMatrizJugadas(accion, j);
-                            t.mostrarTablero();
+                            t.mostrarTablero(t.getBordes());
                             j=jugadorUno;                           
                         }                        
                         

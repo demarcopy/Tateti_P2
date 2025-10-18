@@ -17,7 +17,7 @@ public class Interfaz {
         this.sys = sys;
         menu();
         tablero.generarTablero();
-        tablero.mostrarTablero();        
+        tablero.mostrarTablero(tablero.getBordes());        
     }    
     
     public void menu() {

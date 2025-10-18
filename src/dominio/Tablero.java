@@ -44,6 +44,7 @@ public class Tablero {
         return tableroPartida;
     }
     
+    /*
     public void mostrarTablero() {
         for (int i = 0; i < tableroPartida.length; i++) {
             for (int j = 0; j < tableroPartida[0].length; j++) {
@@ -52,6 +53,55 @@ public class Tablero {
             System.out.println(); 
         }            
     }
+    */
+    
+public void mostrarTablero(boolean conBordes) {
+    int filas = tableroPartida.length;
+    int columnas = tableroPartida[0].length;
+    int anchoCelda = 4; // ancho fijo para printf
+
+    if(conBordes){
+        // === Encabezado con números ===
+       System.out.print("    "); // margen izquierdo
+       for (int j = 0; j < columnas; j++) {
+           if (j % (ancho + 1) == ancho / 2) {
+               System.out.printf("%-" + anchoCelda + "d", (j / (ancho + 1)) + 1);
+           } else {
+               System.out.printf("%-" + anchoCelda + "s", "");
+           }
+       }
+       System.out.println();
+
+       // === Filas del tablero ===
+       for (int i = 0; i < filas; i++) {
+           // Mostrar letra solo en el centro vertical de cada bloque de celda
+           if (i % (alto + 1) == alto / 2) {
+               char letra = (char) ('A' + (i / (alto + 1)));
+               System.out.printf(" %-2s", letra);
+           } else {
+               System.out.print("   ");
+           }
+
+           // Mostrar contenido del tablero con ancho fijo
+           for (int j = 0; j < columnas; j++) {
+               System.out.printf("%-4s", tableroPartida[i][j]);
+           }
+           System.out.println();
+       }
+    }else{
+        for (int i = 0; i < tableroPartida.length; i++) {
+            for (int j = 0; j < tableroPartida[0].length; j++) {
+                 System.out.printf("%-4s", tableroPartida[i][j]); 
+            }
+        System.out.println(); 
+        }  
+    }   
+    
+    }
+    
+
+
+
 
     // ===================== Métodos para agregar fichas =====================
     public void agregarFichaBlanca(String codigo) {
