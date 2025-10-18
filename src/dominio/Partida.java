@@ -1,6 +1,7 @@
 
 package dominio;
 
+import static dominio.Tablero.getTableroJugadas;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -55,8 +56,7 @@ public class Partida {
         return valido;
     }
     
-    public void empiezaJuego(Jugador jugadorUno, Jugador jugadorDos, Tablero t){
-        
+    public void empiezaJuego(Jugador jugadorUno, Jugador jugadorDos, Tablero t){      
        // Tablero tab = new Tablero();
         Jugador j=jugadorUno;
         t.generarTablero();
@@ -141,6 +141,7 @@ public class Partida {
                                t.agregarFichaBlanca(accion); // ficha blanca
                                t.agregarEnMatrizJugadas(accion, j);
                                t.mostrarTablero(t.getBordes());
+                               this.hayGanador();
                                j=jugadorDos;                               
                             }else{
                                 System.out.println("Jugada Invalida: El otro jugador ya jugo en esta celda");
@@ -149,6 +150,7 @@ public class Partida {
                             t.agregarFichaBlanca(accion); // ficha blanca
                             t.agregarEnMatrizJugadas(accion, j);
                             t.mostrarTablero(t.getBordes());
+                            this.hayGanador();
                             j=jugadorDos;                           
                         }
                     }else{
@@ -158,6 +160,7 @@ public class Partida {
                                t.agregarFichaNegra(accion); // ficha blanca
                                t.agregarEnMatrizJugadas(accion, j);
                                t.mostrarTablero(t.getBordes());
+                               this.hayGanador();
                                j=jugadorUno;                              
                             }else{
                                 System.out.println("Jugada Invalida: El otro jugador ya jugo en esta celda");
@@ -166,6 +169,7 @@ public class Partida {
                             t.agregarFichaNegra(accion); // ficha blanca
                             t.agregarEnMatrizJugadas(accion, j);
                             t.mostrarTablero(t.getBordes());
+                            this.hayGanador();
                             j=jugadorUno;                           
                         }                        
                         
@@ -223,4 +227,92 @@ public class Partida {
         return usuarioConfirma;
     
     }
+
+    public boolean hayGanador(){
+        boolean ganadorConfirmado = false;
+    
+        // validar horizontal
+        String letraGanadoraHorizontal = this.validacionGanadorHorizonal();
+        String letraGanadoraVertical = this.validacionGanadorVertical();        
+
+        
+        //Validar vertical
+        
+        //Validar diagonal
+        
+        
+        if(letraGanadoraHorizontal != null){
+           System.out.println(letraGanadoraHorizontal);
+        }
+        if(letraGanadoraVertical != null){
+            System.out.println(letraGanadoraVertical);     
+        }
+    
+        return ganadorConfirmado;
+    }
+
+     // ===================== Métodos para validar el ganador =====================    
+    public String validacionGanadorHorizonal(){
+        String[][] tableroJugadas = Tablero.getTableroJugadas();
+        String piezaGanadora = "";
+        for(int i = 0; i <  tableroJugadas.length; i++){
+            int contadorCero = 0;
+            int contadorX = 0;
+            for(int j = 0; j < 6; j = j + 2){            
+                if (tableroJugadas[i][j] != null && tableroJugadas[i][j+1] != null){
+                    char pieza1 = (char)tableroJugadas[i][j].charAt(2);
+                    char pieza2 = (char)tableroJugadas[i][j+1].charAt(2);
+                    if(pieza1 == 'C' && pieza2 == 'D'){
+                        contadorCero ++;
+                    }
+                   if(pieza1 == 'D' && pieza2 == 'C'){
+                    contadorX ++;               
+                   }                                  
+                }            
+            }
+        if(contadorCero == 3){
+            piezaGanadora = "0";
+        }
+        if(contadorX == 3){
+            piezaGanadora = "X";
+        }
+        
+        }
+            
+       return piezaGanadora;     
+    }
+
+    public String validacionGanadorVertical(){
+        String[][] tableroJugadas = Tablero.getTableroJugadas();
+        String piezaGanadora = "";
+        for(int j = 0; j <  6; j = j+2){
+            int contadorCero = 0;
+            int contadorX = 0;
+            
+            for(int i = 0; i < 3; i++){            
+                if (tableroJugadas[i][j] != null && tableroJugadas[i][j+1] != null){
+                    char pieza1 = (char)tableroJugadas[i][j].charAt(2);
+                    char pieza2 = (char)tableroJugadas[i][j+1].charAt(2);
+                    if(pieza1 == 'C' && pieza2 == 'D'){
+                        contadorCero ++;
+                    }
+                   if(pieza1 == 'D' && pieza2 == 'C'){
+                    contadorX ++;               
+                   }                                  
+                }            
+            }
+        if(contadorCero == 3){
+            piezaGanadora = "0";
+        }
+        if(contadorX == 3){
+            piezaGanadora = "X";
+        }
+        
+        }
+            
+       return piezaGanadora;     
+    }
+       
+    
+    
 }

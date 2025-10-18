@@ -7,7 +7,7 @@ public class Tablero {
     private int alto = 3;    // altura de cada casillero
     private int ancho = 2;   // ancho de cada casillero   
     private boolean bordes = false;
-    private String[][] tableroJugadas;
+    private static String[][] tableroJugadas;
     
     
     public Tablero() {
@@ -17,6 +17,10 @@ public class Tablero {
     
     public String[][] getTablero(){
         return this.tableroPartida;
+    }
+    
+    public static String[][] getTableroJugadas(){
+        return tableroJugadas;
     }
     
     public boolean getBordes(){
@@ -99,10 +103,6 @@ public void mostrarTablero(boolean conBordes) {
     
     }
     
-
-
-
-
     // ===================== Métodos para agregar fichas =====================
     public void agregarFichaBlanca(String codigo) {
         dibujarFicha(codigo, "○");
@@ -198,5 +198,6 @@ public void mostrarTablero(boolean conBordes) {
         }           
     }
     
+
     
 }
