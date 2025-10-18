@@ -8,6 +8,7 @@ import java.util.Scanner;
 public class Partida {
     private final ArrayList<Jugador> jugadoresPartida; 
     private boolean partidaActiva = false;
+    private Jugador ganador;
     
     Scanner in = new Scanner(System.in);
     
@@ -34,6 +35,14 @@ public class Partida {
         this.partidaActiva = !partidaActiva;
     }
     
+    public void setJugadorGanador(Jugador jugadorGanador){
+        this.ganador = jugadorGanador;
+    }
+    
+    public Jugador getJugadorGanador(){
+        return this.ganador;
+    }
+    
     public boolean jugadaValida(String unaJugada){
         boolean valido = false;
         char primero = unaJugada.charAt(0);
@@ -51,7 +60,7 @@ public class Partida {
        // Tablero tab = new Tablero();
         Jugador j=jugadorUno;
         t.generarTablero();
-        boolean alguienGano=false;
+        boolean alguienGano = false;
         this.setPartidaActiva();
         System.out.println("Comenzando partida....");
         
@@ -62,9 +71,24 @@ public class Partida {
             switch (accion.toUpperCase()) {
                 
             case "X":
-                System.out.println("Fin del juego - Pierde");
-                //Metodo en Partida que controle esto
-
+                System.out.println("¿Desea rendirse? Si confirma el juego terminará y se dara por ganador al otro jugador. Ingrese: Si/No para confirmar");
+                String confirmacionRendirse = in.nextLine();
+                
+                while(!this.confirmacionValidarInput(confirmacionRendirse)){
+                    System.out.println("Confirmacion incorrecta: Debe indicar SI/NO");
+                    confirmacionRendirse = in.nextLine();
+                }
+                if(this.confirmacionResultado(confirmacionRendirse)){
+                    if(j == jugadorUno){
+                        this.setJugadorGanador(jugadorDos);
+                    }else{
+                        this.setJugadorGanador(jugadorUno);
+                    }                 
+                    System.out.println("La partida termina. Resultado: Gana el jugador  " + this.getJugadorGanador().getNombre()); // Cambiar esto para mostrar el nombre del ganador.
+                    this.setPartidaActiva();
+                }else{
+                    System.out.println("La partida continuará");          
+                }  
                 this.setPartidaActiva();
                 break;
             case "H":
@@ -89,14 +113,14 @@ public class Partida {
                  break;
 
             case "T":
-                System.out.println("¿Desea finalizar la partida? Si confirma el juego terminará en empate. Ingrese: Si/No para confirmar");
+                System.out.println("¿Desea finalizar la partida de mutuo acuerdo? Si confirma el juego terminará en empate. Ingrese: Si/No para confirmar");
                 String confirmacionEmpate = in.nextLine();
                 
                 while(!this.confirmacionValidarInput(confirmacionEmpate)){
                     System.out.println("Confirmacion incorrecta: Debe indicar SI/NO");
                     confirmacionEmpate = in.nextLine();
                 }
-                if(this.confirmacionEmpate(confirmacionEmpate)){
+                if(this.confirmacionResultado(confirmacionEmpate)){
                     System.out.println("La partida termina, el resultado es: Empate");
                     this.setPartidaActiva();
                 }else{
@@ -186,7 +210,7 @@ public class Partida {
         return validacionOk;
     }
     
-    public boolean confirmacionEmpate(String confirmacion){
+    public boolean confirmacionResultado(String confirmacion){
         String confirmacionUp = confirmacion.toUpperCase();
         boolean usuarioConfirma = false;
         if(confirmacionUp.equals("SI")){
