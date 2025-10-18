@@ -7,9 +7,12 @@ public class Tablero {
     private int alto = 3;    // altura de cada casillero
     private int ancho = 2;   // ancho de cada casillero   
     private boolean bordes = false;
-
+    private String[][] tableroJugadas;
+    
+    
     public Tablero() {
         tableroPartida = new String[13][19]; // tamaño fijo según alto y ancho
+        tableroJugadas = new String[3][6];
     }  
     
     public String[][] getTablero(){
@@ -44,7 +47,7 @@ public class Tablero {
     public void mostrarTablero() {
         for (int i = 0; i < tableroPartida.length; i++) {
             for (int j = 0; j < tableroPartida[0].length; j++) {
-                System.out.print(tableroPartida[i][j]);
+                 System.out.printf("%-4s", tableroPartida[i][j]); 
             }
             System.out.println(); 
         }            
@@ -85,7 +88,7 @@ public class Tablero {
             if ((reflejada && k == 1) || (!reflejada && k != 1)) {
             // Cuando está reflejada y es la fila del medio
             // o cuando no está reflejada y NO es la fila del medio
-            colReal = colInicio + centro;
+            colReal = colInicio + 1;
             } else {
             // En los otros casos
             colReal = colInicio;
@@ -95,4 +98,55 @@ public class Tablero {
 }
 
     }
+
+    public void agregarEnMatrizJugadas(String codigo, Jugador jugadorTurno){
+        char filaChar = Character.toUpperCase(codigo.charAt(0));        
+        int filaCelda = filaChar - 'A';//Si se ingresa un caracter distinto a A, B o C deberia dar mensaje de error y pedir jugada nuevamente      
+        // Columna: '1'-'6' -> 0-5
+        int colCelda = Character.getNumericValue(codigo.charAt(1)) - 1;// Si no esta entre 1 y 6 deberia dar mensaje de error y pedir jugada nuevamente        
+        this.tableroJugadas[filaCelda][colCelda] = codigo + jugadorTurno.getNombre(); 
+        System.out.println(tableroJugadas[filaCelda][colCelda]);
+    }
+    
+    public boolean celdaYaOcupada(String codigo){
+        boolean celdaOcupada = false;
+        char filaChar = Character.toUpperCase(codigo.charAt(0));        
+        int filaCelda = filaChar - 'A';//Si se ingresa un caracter distinto a A, B o C deberia dar mensaje de error y pedir jugada nuevamente      
+        // Columna: '1'-'6' -> 0-5
+        int colCelda = Character.getNumericValue(codigo.charAt(1)) - 1;// Si no esta entre 1 y 6 deberia dar mensaje de error y pedir jugada nuevamente    
+        if(tableroJugadas[filaCelda][colCelda] != null){
+            celdaOcupada = true;
+        }    
+        
+        return celdaOcupada;
+        
+    }
+
+    public boolean jugadorCeldaValido(String codigo, Jugador unJugador){
+        char filaChar = Character.toUpperCase(codigo.charAt(0));        
+        int filaCelda = filaChar - 'A';//Si se ingresa un caracter distinto a A, B o C deberia dar mensaje de error y pedir jugada nuevamente      
+        // Columna: '1'-'6' -> 0-5
+        int colCelda = Character.getNumericValue(codigo.charAt(1)) - 1;// Si no esta entre 1 y 6 deberia dar mensaje de error y pedir jugada nuevamente                
+        String contenido = tableroJugadas[filaCelda][colCelda];
+        return contenido.substring(3).equals(unJugador.getNombre());
+    }
+
+    public void limpiarFicha(String codigo){
+        char filaChar = Character.toUpperCase(codigo.charAt(0));        
+        int filaCelda = filaChar - 'A';//Si se ingresa un caracter distinto a A, B o C deberia dar mensaje de error y pedir jugada nuevamente      
+        // Columna: '1'-'6' -> 0-5
+        int colCelda = Character.getNumericValue(codigo.charAt(1)) - 1;// Si no esta entre 1 y 6 deberia dar mensaje de error y pedir jugada nuevamente  
+        
+        int filaInicio = filaCelda * (alto + 1) + 1;
+        int colInicio = colCelda * (ancho + 1) + 1;      
+        for(int i = 0; i < alto; i++){
+            for(int j = 0; j < ancho; j++){
+                int filaReal = filaInicio + i;
+                int colReal = colInicio + j;
+                tableroPartida[filaReal][colReal] = " ";
+            }
+        }           
+    }
+    
+    
 }

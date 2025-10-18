@@ -114,10 +114,9 @@ public class Interfaz {
     }
     
     public boolean edadValida(int unaEdad){
-        return unaEdad >= 5 && unaEdad <= 110;
+        return unaEdad >= 1 && unaEdad <= 120;
     }
         
-    
     public void registrarJugador(){
         System.out.println("Ingrese el nombre del jugador a registrar");
         String nombre = in.nextLine();
@@ -125,16 +124,19 @@ public class Interfaz {
         if(jugadorRegistrado(nombre)){
             System.out.println("El jugador ingresado ya existe");
         }else{
-            System.out.println("Ingrese la edad del jugador:");  
+            System.out.println("Ingrese la edad del jugador (1-120)");  
             int edad = in.nextInt();
-            in.nextLine(); // limpiar buffer            
-            if(!edadValida(edad)){
+            in.nextLine(); // limpiar buffer   
+            while(!edadValida(edad)){
                 System.out.println("Ingrese una edad valida.");
-            }else{
-                Jugador nuevoJugador = new Jugador(nombre,edad);
-                sys.registrarJugador(nuevoJugador);            
-                System.out.println("Jugador registrado");        
+                edad = in.nextInt();
+                in.nextLine(); // limpiar buffer    
             }
+            Jugador nuevoJugador = new Jugador(nombre,edad);
+            sys.registrarJugador(nuevoJugador);            
+            System.out.println("Jugador registrado");        
+ 
+
         }    
     }
     

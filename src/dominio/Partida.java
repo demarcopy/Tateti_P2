@@ -100,14 +100,43 @@ public class Partida {
                     //System.out.println("Ingrese jugada de "+ jugadorUno.getNombre());
                     //String jugada = in.nextLine();
                     if (j==jugadorUno) {
-                        t.agregarFichaBlanca(accion); // ficha blanca 
-                        t.mostrarTablero();
-                        j=jugadorDos;
-                    }else{
-                        t.agregarFichaNegra(accion); // ficha blanca 
-                        t.mostrarTablero();
-                        j=jugadorUno;
+                        if(t.celdaYaOcupada(accion)){
+                            if(t.jugadorCeldaValido(accion, j)){
+                               t.limpiarFicha(accion);
+                               t.agregarFichaBlanca(accion); // ficha blanca
+                               t.agregarEnMatrizJugadas(accion, j);
+                               t.mostrarTablero();
+                               j=jugadorDos;                               
+                            }else{
+                                System.out.println("El otro jugador ya jugo en esta celda");
+                            }   
+                        }else{
+                            t.agregarFichaBlanca(accion); // ficha blanca
+                            t.agregarEnMatrizJugadas(accion, j);
+                            t.mostrarTablero();
+                            j=jugadorDos;                           
+                        }
                         
+
+                    }else{
+                       if(t.celdaYaOcupada(accion)){
+                            if(t.jugadorCeldaValido(accion, j)){
+                               t.limpiarFicha(accion);
+                               t.agregarFichaNegra(accion); // ficha blanca
+                               t.agregarEnMatrizJugadas(accion, j);
+                               t.mostrarTablero();
+                               j=jugadorUno;                              
+                            }else{
+                                System.out.println("El otro jugador ya jugo en esta celda");
+                            }   
+                        }else{
+                            t.agregarFichaNegra(accion); // ficha blanca
+                            t.agregarEnMatrizJugadas(accion, j);
+                            t.mostrarTablero();
+                            j=jugadorUno;                           
+                        }                        
+                        
+                  
                         
                         //System.out.println("Ingrese jugada de "+ jugadorDos.getNombre());
                         //jugada = in.nextLine();
