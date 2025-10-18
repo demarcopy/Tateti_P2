@@ -234,20 +234,23 @@ public class Partida {
         // validar horizontal
         String letraGanadoraHorizontal = this.validacionGanadorHorizonal();
         String letraGanadoraVertical = this.validacionGanadorVertical();        
-
+        
+        //String letraGanadoraDiagonal = this.validacionGanadorDiagonal();    //ARREGLAR
         
         //Validar vertical
         
         //Validar diagonal
         
         
-        if(letraGanadoraHorizontal != null){
-           System.out.println(letraGanadoraHorizontal);
+        if(letraGanadoraHorizontal.equals("X") || letraGanadoraHorizontal.equals("O")){
+           System.out.println("Ganador!!  "+letraGanadoraHorizontal);
         }
-        if(letraGanadoraVertical != null){
-            System.out.println(letraGanadoraVertical);     
+        if(letraGanadoraVertical.equals("X") || letraGanadoraVertical.equals("O")     ){
+            System.out.println("Ganador!!  "+ letraGanadoraVertical);     
         }
-    
+        //if(letraGanadoraDiagonal.equals("X") || letraGanadoraDiagonal.equals("O")     ){ //ARREGLAR
+        //    System.out.println("Ganador!!  " + letraGanadoraDiagonal);                    //ARREGLAR
+        //}         
         return ganadorConfirmado;
     }
 
@@ -271,7 +274,7 @@ public class Partida {
                 }            
             }
         if(contadorCero == 3){
-            piezaGanadora = "0";
+            piezaGanadora = "O";
         }
         if(contadorX == 3){
             piezaGanadora = "X";
@@ -302,7 +305,7 @@ public class Partida {
                 }            
             }
         if(contadorCero == 3){
-            piezaGanadora = "0";
+            piezaGanadora = "O";
         }
         if(contadorX == 3){
             piezaGanadora = "X";
@@ -313,6 +316,65 @@ public class Partida {
        return piezaGanadora;     
     }
        
+    /* ESTO TODAVIA NO ESTA FUNCIONAL */
+    /*
+    public String validacionGanadorDiagonal(){
+        
+        
+        //Descendente
+        String[][] tableroJugadas = Tablero.getTableroJugadas();
+        String piezaGanadora = "";
+        
+     
+
+        for(int j = 0; j < 3; j = j++){
+            int contadorCero = 0;
+            int contadorX = 0; 
+            
+            int iteradorJ = 0;
+            
+            for(int i = 0; i < 3 ; i++){
+            
+                if (tableroJugadas[i][j] != null && tableroJugadas[i][j+1] != null){
+                   char pieza1 = (char)tableroJugadas[i][j + iteradorJ].charAt(2);
+                   char pieza2 = (char)tableroJugadas[i][j+ + iteradorJ +1].charAt(2);
+                   if(pieza1 == 'C' && pieza2 == 'D'){
+                       contadorCero ++;
+                   }
+                   if(pieza1 == 'D' && pieza2 == 'C'){
+                       contadorX ++;               
+                   } 
+               }                
+            iteradorJ++;
+            }
+        if(contadorCero == 3){
+            piezaGanadora = "O";
+        }
+        if(contadorX == 3){
+            piezaGanadora = "X";
+        }
+            
+            
+        }
+                
+       
+
+            
+            
+         //Ascendente
+            
+            
+
+
+
+        
+       return piezaGanadora;    
+    }
+    */
+   
+            
+ 
     
+           
     
 }
