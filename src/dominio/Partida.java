@@ -89,9 +89,20 @@ public class Partida {
                  break;
 
             case "T":
-                System.out.println("Confirmacion y empate");
-                //Metodo en Partida que controle esto    
-                this.setPartidaActiva();
+                System.out.println("¿Desea finalizar la partida? Si confirma el juego terminará en empate. Ingrese: Si/No para confirmar");
+                String confirmacionEmpate = in.nextLine();
+                
+                while(!this.confirmacionValidarInput(confirmacionEmpate)){
+                    System.out.println("Confirmacion incorrecta: Debe indicar SI/NO");
+                    confirmacionEmpate = in.nextLine();
+                }
+                if(this.confirmacionEmpate(confirmacionEmpate)){
+                    System.out.println("La partida termina, el resultado es: Empate");
+                    this.setPartidaActiva();
+                }else{
+                    System.out.println("La partida continuará");          
+                }               
+        
                 break;
 
             default:
@@ -166,5 +177,26 @@ public class Partida {
         
     }
             
+    public boolean confirmacionValidarInput(String confirmacion){
+        String confirmacionUp = confirmacion.toUpperCase();
+        boolean validacionOk = false;
+        if(confirmacionUp.equals("SI") || confirmacionUp.equals("NO")){
+            validacionOk = true;
+        }
+        return validacionOk;
+    }
     
+    public boolean confirmacionEmpate(String confirmacion){
+        String confirmacionUp = confirmacion.toUpperCase();
+        boolean usuarioConfirma = false;
+        if(confirmacionUp.equals("SI")){
+            usuarioConfirma = true;
+        }else{
+            if(confirmacionUp.equals("NO")){
+                usuarioConfirma = false;
+            }
+        }
+        return usuarioConfirma;
+    
+    }
 }
