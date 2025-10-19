@@ -192,7 +192,7 @@ public class Partida {
        
         if(!this.getPartidaActiva()){
             //La logica del juego terminado iria aca- ganadores etc.
-            System.out.println("Juego terminado, el ganador es x");
+            System.out.println("Juego terminado, el ganador es: " + this.ganador.getNombre());
         }  
             
             
@@ -230,7 +230,12 @@ public class Partida {
     }
 
     public boolean hayGanador(){
-        boolean ganadorConfirmado = false;               
+        boolean ganadorConfirmado = false;   
+        
+        Jugador jugador1 = this.getJugadoresPartida().get(0);
+        Jugador jugador2 = this.getJugadoresPartida().get(1);
+        
+        
         // validar horizontal
         String letraGanadoraHorizontal = this.validacionGanadorHorizonal();
            
@@ -238,17 +243,23 @@ public class Partida {
         String letraGanadoraVertical = this.validacionGanadorVertical(); 
         
         //Validar diagonal
-        String letraGanadoraDiagonalDesc = this.validacionGanadorDiagonal(); 
+        String letraGanadoraDiagonalDesc = this.validacionGanadorDiagonalDesc(); 
         String letraGanadoraDiagonalAsc = this.validacionGanadorDiagonalAsc(); 
         
         
         if(fichaGanadoraBlanco(letraGanadoraHorizontal, letraGanadoraVertical, letraGanadoraDiagonalDesc, letraGanadoraDiagonalAsc)){
-            System.out.println("Hay ganador!! Jugador blanco");
+            //System.out.println("Hay ganador!! Jugador blanco -  " + jugador1.getNombre());
+            ganadorConfirmado = true;
+            this.setPartidaActiva();
+            this.setJugadorGanador(jugador1);
         
         }
         
         if(fichaGanadoraNegro(letraGanadoraHorizontal, letraGanadoraVertical, letraGanadoraDiagonalDesc, letraGanadoraDiagonalAsc)){
-            System.out.println("Hay ganador!! Jugador negro");       
+            //System.out.println("Hay ganador!! Jugador negro -  " + jugador2.getNombre());      
+            ganadorConfirmado = true;
+            this.setPartidaActiva();
+            this.setJugadorGanador(jugador2);
         }
                    
         return ganadorConfirmado;
@@ -322,7 +333,7 @@ public class Partida {
        return piezaGanadora;     
     }
          
-    public String validacionGanadorDiagonal() {     
+    public String validacionGanadorDiagonalDesc() {     
         String[][] tableroJugadas = Tablero.getTableroJugadas();
         String piezaGanadora = "";
 
