@@ -4,6 +4,7 @@ package dominio;
 import static dominio.Tablero.getTableroJugadas;
 import java.util.ArrayList;
 import java.util.Scanner;
+import programa.Interfaz;
 
 
 public class Partida {
@@ -229,31 +230,36 @@ public class Partida {
     }
 
     public boolean hayGanador(){
-        boolean ganadorConfirmado = false;
-    
+        boolean ganadorConfirmado = false;               
         // validar horizontal
         String letraGanadoraHorizontal = this.validacionGanadorHorizonal();
-        String letraGanadoraVertical = this.validacionGanadorVertical();        
-        
-        //String letraGanadoraDiagonal = this.validacionGanadorDiagonal();    //ARREGLAR
-        
+           
         //Validar vertical
+        String letraGanadoraVertical = this.validacionGanadorVertical(); 
         
         //Validar diagonal
+        String letraGanadoraDiagonalDesc = this.validacionGanadorDiagonal(); 
+        String letraGanadoraDiagonalAsc = this.validacionGanadorDiagonalAsc(); 
         
         
-        if(letraGanadoraHorizontal.equals("X") || letraGanadoraHorizontal.equals("O")){
-           System.out.println("Ganador!!  "+letraGanadoraHorizontal);
+        if(fichaGanadoraBlanco(letraGanadoraHorizontal, letraGanadoraVertical, letraGanadoraDiagonalDesc, letraGanadoraDiagonalAsc)){
+            System.out.println("Hay ganador!! Jugador blanco");
+        
         }
-        if(letraGanadoraVertical.equals("X") || letraGanadoraVertical.equals("O")     ){
-            System.out.println("Ganador!!  "+ letraGanadoraVertical);     
+        
+        if(fichaGanadoraNegro(letraGanadoraHorizontal, letraGanadoraVertical, letraGanadoraDiagonalDesc, letraGanadoraDiagonalAsc)){
+            System.out.println("Hay ganador!! Jugador negro");       
         }
-        //if(letraGanadoraDiagonal.equals("X") || letraGanadoraDiagonal.equals("O")     ){ //ARREGLAR
-        //    System.out.println("Ganador!!  " + letraGanadoraDiagonal);                    //ARREGLAR
-        //}         
+                   
         return ganadorConfirmado;
     }
-
+    
+    public boolean fichaGanadoraBlanco(String horizontal, String vertical, String diagonalDesc, String diagonalAsc){
+        return horizontal.equals("O") ||  vertical.equals("O") ||  diagonalDesc.equals("O") ||  diagonalAsc.equals("O");
+    }
+    public boolean fichaGanadoraNegro(String horizontal, String vertical, String diagonalDesc, String diagonalAsc){
+        return horizontal.equals("X") ||  vertical.equals("X") ||  diagonalDesc.equals("X") ||  diagonalAsc.equals("X");
+    }
      // ===================== Métodos para validar el ganador =====================    
     public String validacionGanadorHorizonal(){
         String[][] tableroJugadas = Tablero.getTableroJugadas();
@@ -315,64 +321,107 @@ public class Partida {
             
        return piezaGanadora;     
     }
-       
-    /* ESTO TODAVIA NO ESTA FUNCIONAL */
-    /*
-    public String validacionGanadorDiagonal(){
-        
-        
-        //Descendente
+         
+    public String validacionGanadorDiagonal() {     
         String[][] tableroJugadas = Tablero.getTableroJugadas();
         String piezaGanadora = "";
-        
-     
 
-        for(int j = 0; j < 3; j = j++){
+        // Recorre columnas iniciales posibles
+        for (int j = 0; j <= 3; j++) {
             int contadorCero = 0;
             int contadorX = 0; 
-            
             int iteradorJ = 0;
-            
-            for(int i = 0; i < 3 ; i++){
-            
-                if (tableroJugadas[i][j] != null && tableroJugadas[i][j+1] != null){
-                   char pieza1 = (char)tableroJugadas[i][j + iteradorJ].charAt(2);
-                   char pieza2 = (char)tableroJugadas[i][j+ + iteradorJ +1].charAt(2);
-                   if(pieza1 == 'C' && pieza2 == 'D'){
-                       contadorCero ++;
-                   }
-                   if(pieza1 == 'D' && pieza2 == 'C'){
-                       contadorX ++;               
-                   } 
-               }                
-            iteradorJ++;
+
+            // Recorre las tres filas de la diagonal descendente
+            for (int i = 0; i < 3; i++) {
+                int colIzq = j + iteradorJ;
+                int colDer = colIzq + 1;
+
+                // Validación de límites y nulos
+                if (tableroJugadas[i][colIzq] != null && tableroJugadas[i][colDer] != null) {
+                    char pieza1 = tableroJugadas[i][colIzq].charAt(2);
+                    char pieza2 = tableroJugadas[i][colDer].charAt(2);
+
+                    if (pieza1 == 'C' && pieza2 == 'D') {
+                        contadorCero++;
+                    } else if (pieza1 == 'D' && pieza2 == 'C') {
+                        contadorX++;
+                    } else {
+                        // Si la ficha no forma CD o DC, se corta la secuencia
+                        contadorCero = contadorX = 0;
+                        break;
+                    }
+                } else {
+                    contadorCero = contadorX = 0;
+                    break;
+                }
+
+                iteradorJ++;
             }
-        if(contadorCero == 3){
-            piezaGanadora = "O";
+
+            if (contadorCero == 3) {
+                piezaGanadora = "O";
+                break;
+            }
+            if (contadorX == 3) {
+                piezaGanadora = "X";
+                break;
+            }
         }
-        if(contadorX == 3){
-            piezaGanadora = "X";
-        }
-            
-            
-        }
-                
-       
 
-            
-            
-         //Ascendente
-            
-            
-
-
-
-        
-       return piezaGanadora;    
+        return piezaGanadora;    
     }
-    */
-   
-            
+
+    public String validacionGanadorDiagonalAsc() {     
+        String[][] tableroJugadas = Tablero.getTableroJugadas();
+        String piezaGanadora = "";
+
+        // Recorre columnas iniciales posibles
+        for (int j = 0; j <= 3; j++) {
+            int contadorCero = 0;
+            int contadorX = 0; 
+            int iteradorJ = 0;
+
+            // Empieza desde la fila inferior (2) y sube
+            for (int i = 2; i >= 0; i--) {
+                int fila = i;
+                int colIzq = j + iteradorJ;
+                int colDer = colIzq + 1;
+
+                // Validación de límites y nulos
+                if (tableroJugadas[fila][colIzq] != null && tableroJugadas[fila][colDer] != null) {
+                    char pieza1 = tableroJugadas[fila][colIzq].charAt(2);
+                    char pieza2 = tableroJugadas[fila][colDer].charAt(2);
+
+                    if (pieza1 == 'C' && pieza2 == 'D') {
+                        contadorCero++;
+                    } else if (pieza1 == 'D' && pieza2 == 'C') {
+                        contadorX++;
+                    } else {
+                        contadorCero = contadorX = 0;
+                        break;
+                    }
+                } else {
+                    contadorCero = contadorX = 0;
+                    break;
+                }
+
+                iteradorJ++;
+            }
+
+            if (contadorCero == 3) {
+                piezaGanadora = "O";
+                break;
+            }
+            if (contadorX == 3) {
+                piezaGanadora = "X";
+                break;
+            }
+        }
+
+        return piezaGanadora;    
+    }
+
  
     
            

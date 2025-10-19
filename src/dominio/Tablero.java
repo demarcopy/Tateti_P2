@@ -155,7 +155,6 @@ public void mostrarTablero(boolean conBordes) {
         // Columna: '1'-'6' -> 0-5
         int colCelda = Character.getNumericValue(codigo.charAt(1)) - 1;// Si no esta entre 1 y 6 deberia dar mensaje de error y pedir jugada nuevamente        
         this.tableroJugadas[filaCelda][colCelda] = codigo + jugadorTurno.getNombre(); 
-        System.out.println(tableroJugadas[filaCelda][colCelda]);
     }
     
     public boolean celdaYaOcupada(String codigo){
