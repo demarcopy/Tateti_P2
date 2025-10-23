@@ -440,39 +440,14 @@ public class Partida {
         return piezaGanadora;    
     }
 
-    public void debugImprimirDiagonales() {
-    String[][] tableroJugadas = Tablero.getTableroJugadas();
-    int filas = tableroJugadas.length;
-    int cols  = tableroJugadas[0].length;
-
-    System.out.println("TABLERO (filas x cols = " + filas + " x " + cols + "):");
-    for (int r = 0; r < filas; r++) {
-        System.out.print("fila " + r + ": ");
-        for (int c = 0; c < cols; c++) {
-            String s = tableroJugadas[r][c];
-            System.out.print("[" + (s==null ? "null" : s) + "]");
-        }
-        System.out.println();
-    }
-
-    System.out.println("\n--- Recorriendo posibles diagonales descendentes ---");
-    for (int startRow = 0; startRow <= filas - 3; startRow++) {
-        for (int startCol = 0; startCol <= cols - 4; startCol++) {
-            System.out.println("Diagonal inicio fila " + startRow + " col " + startCol + ":");
-            for (int k = 0; k < 3; k++) {
-                int fila = startRow + k;
-                int colIzq = startCol + k;
-                int colDer = colIzq + 1;
-                String izq = tableroJugadas[fila][colIzq];
-                String der = tableroJugadas[fila][colDer];
-                System.out.println("  k=" + k + " -> (" + fila + "," + colIzq + ")=" + izq + "   (" + fila + "," + colDer + ")=" + der);
-            }
-            System.out.println();
-        }
-    }
-}
- 
+    // ===================== Métodos para jugada de ayuda =====================    
     
-           
+    public void jugadaGanadoraAyuda(){
+        String[][] tableroJugadas = Tablero.getTableroJugadas();
+    
+        
+    
+  
+    }
     
 }
