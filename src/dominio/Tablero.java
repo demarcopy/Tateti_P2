@@ -1,5 +1,7 @@
 package dominio;
 
+import java.util.Scanner;
+
 public class Tablero {
     private static String [][] tableroPartida;
     private int filas = 3;   // cantidad de casilleros verticales
@@ -47,62 +49,51 @@ public class Tablero {
         }
         return tableroPartida;
     }
-    
-    /*
-    public void mostrarTablero() {
-        for (int i = 0; i < tableroPartida.length; i++) {
-            for (int j = 0; j < tableroPartida[0].length; j++) {
-                 System.out.printf("%-4s", tableroPartida[i][j]); 
-            }
-            System.out.println(); 
-        }            
-    }
-    */
-    
-public void mostrarTablero(boolean conBordes) {
-    int filas = tableroPartida.length;
-    int columnas = tableroPartida[0].length;
-    int anchoCelda = 4; // ancho fijo para printf
+      
+    public void mostrarTablero(boolean conBordes) {
+        int filas = tableroPartida.length;
+        int columnas = tableroPartida[0].length;
+        int anchoCelda = 4; // ancho fijo para printf
 
-    if(conBordes){
-        // === Encabezado con números ===
-       System.out.print("    "); // margen izquierdo
-       for (int j = 0; j < columnas; j++) {
-           if (j % (ancho + 1) == ancho / 2) {
-               System.out.printf("%-" + anchoCelda + "d", (j / (ancho + 1)) + 1);
-           } else {
-               System.out.printf("%-" + anchoCelda + "s", "");
-           }
-       }
-       System.out.println();
-
-       // === Filas del tablero ===
-       for (int i = 0; i < filas; i++) {
-           // Mostrar letra solo en el centro vertical de cada bloque de celda
-           if (i % (alto + 1) == alto / 2) {
-               char letra = (char) ('A' + (i / (alto + 1)));
-               System.out.printf(" %-2s", letra);
-           } else {
-               System.out.print("   ");
-           }
-
-           // Mostrar contenido del tablero con ancho fijo
+        if(conBordes){
+            // === Encabezado con números ===
+           System.out.print("    "); // margen izquierdo
            for (int j = 0; j < columnas; j++) {
-               System.out.printf("%-4s", tableroPartida[i][j]);
+               if (j % (ancho + 1) == ancho / 2) {
+                   System.out.printf("%-" + anchoCelda + "d", (j / (ancho + 1)) + 1);
+               } else {
+                   System.out.printf("%-" + anchoCelda + "s", "");
+               }
            }
            System.out.println();
-       }
-    }else{
-        for (int i = 0; i < tableroPartida.length; i++) {
-            for (int j = 0; j < tableroPartida[0].length; j++) {
-                 System.out.printf("%-4s", tableroPartida[i][j]); 
-            }
-        System.out.println(); 
-        }  
-    }   
-    
-    }
-    
+
+           // === Filas del tablero ===
+           for (int i = 0; i < filas; i++) {
+               // Mostrar letra solo en el centro vertical de cada bloque de celda
+               if (i % (alto + 1) == alto / 2) {
+                   char letra = (char) ('A' + (i / (alto + 1)));
+                   System.out.printf(" %-2s", letra);
+               } else {
+                   System.out.print("   ");
+               }
+
+               // Mostrar contenido del tablero con ancho fijo
+               for (int j = 0; j < columnas; j++) {
+                   System.out.printf("%-4s", tableroPartida[i][j]);
+               }
+               System.out.println();
+           }
+        }else{
+            for (int i = 0; i < tableroPartida.length; i++) {
+                for (int j = 0; j < tableroPartida[0].length; j++) {
+                     System.out.printf("%-4s", tableroPartida[i][j]); 
+                }
+            System.out.println(); 
+            }  
+        }   
+
+        }
+
     // ===================== Métodos para agregar fichas =====================
     public void agregarFichaBlanca(String codigo) {
         dibujarFicha(codigo, "○");
@@ -197,6 +188,39 @@ public void mostrarTablero(boolean conBordes) {
         }           
     }
     
+   // ===================== Métodos para cargar partida =====================
+    public void cargarTablero(Jugador jugadorUno, Jugador jugadorDos){
+        String[][] tableroJugadas = Tablero.getTableroJugadas();
+        int largoJugadas = tableroJugadas.length * tableroJugadas[0].length;
+        Scanner in = new Scanner(System.in);
+        
+        System.out.println("Ingrese el codigo de la jugada completa: Separada por espacios");
+        String codigoEntrada = in.nextLine();
+        String[] codigos = codigoEntrada.split(" ");
+        boolean jugadorBlanco = true;  
+        for(int i = 0; i < codigos.length; i++){        
+
+            System.out.println(codigos[i]);
+            
+            if(jugadorBlanco){
+                agregarFichaBlanca(codigos[i]);
+                agregarEnMatrizJugadas(codigos[i], jugadorUno);
+                jugadorBlanco = !jugadorBlanco;
+                mostrarTablero(this.getBordes());
+            
+            }else{
+                agregarFichaNegra(codigos[i]);
+                agregarEnMatrizJugadas(codigos[i], jugadorDos); 
+                jugadorBlanco = !jugadorBlanco;
+                mostrarTablero(this.getBordes());
+            
+            }
+            
+        }
+        
+        
+
+    }
 
     
 }

@@ -68,14 +68,31 @@ public class Interfaz {
                     sys.registrarJugador(nuevoJugador2);
                     imprimirListaJugadoresRegistrados();
                     Jugador [] jugadoresPartida = jugadoresSeleccionados();
-                    Tablero t = new Tablero();
-                    juego.empiezaJuego(jugadoresPartida[0], jugadoresPartida[1],t);                  
+ 
+                    juego.empiezaJuego(jugadoresPartida[0], jugadoresPartida[1],tablero, true);                  
                     break;  
 
                 case 3:
                     System.out.println("Continuación de partida seleccionado.");
                     // Lógica de continuación de partida
                     // Pedir jugadores y secuencia de movimientos
+                    Jugador nuevoJugador3 = new Jugador("Mauro",25);                    
+                    sys.registrarJugador(nuevoJugador3);
+                    Jugador nuevoJugador4 = new Jugador("Rodrigo",25);
+                    sys.registrarJugador(nuevoJugador4);
+                    imprimirListaJugadoresRegistrados();
+                    Jugador [] jugadoresPartidaGuardada = jugadoresSeleccionados();
+                    
+                    juego.empiezaJuego(jugadoresPartidaGuardada[0], jugadoresPartidaGuardada[1],tablero, false);
+                    
+                    
+                    /*
+                    tablero.generarTablero();
+                    tablero.cargarTablero(jugadoresPartidaGuardada[0], jugadoresPartidaGuardada[1]);
+                    */
+                    
+                    
+                    
                     break;
 
                 case 4:

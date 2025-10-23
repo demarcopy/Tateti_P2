@@ -57,13 +57,21 @@ public class Partida {
         return valido;
     }
     
-    public void empiezaJuego(Jugador jugadorUno, Jugador jugadorDos, Tablero t){      
+    public void empiezaJuego(Jugador jugadorUno, Jugador jugadorDos, Tablero t, boolean partidaNueva){      
        // Tablero tab = new Tablero();
+        t.generarTablero();  
+        this.setPartidaActiva(); 
+        
+        if(partidaNueva){
+     
+            System.out.println("Comenzando partida....");       
+        
+        }else{
+            t.cargarTablero(jugadorUno, jugadorDos);
+        
+        }
         Jugador j=jugadorUno;
-        t.generarTablero();
-        boolean alguienGano = false;
-        this.setPartidaActiva();
-        System.out.println("Comenzando partida....");
+
         
         while(this.getPartidaActiva()){
             
@@ -235,7 +243,6 @@ public class Partida {
         Jugador jugador1 = this.getJugadoresPartida().get(0);
         Jugador jugador2 = this.getJugadoresPartida().get(1);
         
-        
         // validar horizontal
         String letraGanadoraHorizontal = this.validacionGanadorHorizonal();
            
@@ -316,9 +323,9 @@ public class Partida {
                     if(pieza1 == 'C' && pieza2 == 'D'){
                         contadorCero ++;
                     }
-                   if(pieza1 == 'D' && pieza2 == 'C'){
-                    contadorX ++;               
-                   }                                  
+                    if(pieza1 == 'D' && pieza2 == 'C'){
+                     contadorX ++;               
+                    }                                  
                 }            
             }
         if(contadorCero == 3){
@@ -433,6 +440,37 @@ public class Partida {
         return piezaGanadora;    
     }
 
+    public void debugImprimirDiagonales() {
+    String[][] tableroJugadas = Tablero.getTableroJugadas();
+    int filas = tableroJugadas.length;
+    int cols  = tableroJugadas[0].length;
+
+    System.out.println("TABLERO (filas x cols = " + filas + " x " + cols + "):");
+    for (int r = 0; r < filas; r++) {
+        System.out.print("fila " + r + ": ");
+        for (int c = 0; c < cols; c++) {
+            String s = tableroJugadas[r][c];
+            System.out.print("[" + (s==null ? "null" : s) + "]");
+        }
+        System.out.println();
+    }
+
+    System.out.println("\n--- Recorriendo posibles diagonales descendentes ---");
+    for (int startRow = 0; startRow <= filas - 3; startRow++) {
+        for (int startCol = 0; startCol <= cols - 4; startCol++) {
+            System.out.println("Diagonal inicio fila " + startRow + " col " + startCol + ":");
+            for (int k = 0; k < 3; k++) {
+                int fila = startRow + k;
+                int colIzq = startCol + k;
+                int colDer = colIzq + 1;
+                String izq = tableroJugadas[fila][colIzq];
+                String der = tableroJugadas[fila][colDer];
+                System.out.println("  k=" + k + " -> (" + fila + "," + colIzq + ")=" + izq + "   (" + fila + "," + colDer + ")=" + der);
+            }
+            System.out.println();
+        }
+    }
+}
  
     
            
