@@ -288,6 +288,8 @@ public class Partida {
     public String validacionGanadorHorizonal(){
         String[][] tableroJugadas = Tablero.getTableroJugadas();
         String piezaGanadora = "";
+        
+        
         for(int i = 0; i <  tableroJugadas.length; i++){
             int contadorCero = 0;
             int contadorX = 0;
@@ -295,10 +297,11 @@ public class Partida {
                 if (tableroJugadas[i][j] != null && tableroJugadas[i][j+1] != null){
                     char pieza1 = (char)tableroJugadas[i][j].charAt(2);
                     char pieza2 = (char)tableroJugadas[i][j+1].charAt(2);
-                    if(pieza1 == 'C' && pieza2 == 'D'){
+                    
+                    if(Character.toUpperCase(pieza1) == 'C' && Character.toUpperCase(pieza2) == 'D'){
                         contadorCero ++;
                     }
-                   if(pieza1 == 'D' && pieza2 == 'C'){
+                   if(Character.toUpperCase(pieza1) == 'D' && Character.toUpperCase(pieza2) == 'C'){
                     contadorX ++;               
                    }                                  
                 }            
@@ -326,10 +329,10 @@ public class Partida {
                 if (tableroJugadas[i][j] != null && tableroJugadas[i][j+1] != null){
                     char pieza1 = (char)tableroJugadas[i][j].charAt(2);
                     char pieza2 = (char)tableroJugadas[i][j+1].charAt(2);
-                    if(pieza1 == 'C' && pieza2 == 'D'){
+                    if(Character.toUpperCase(pieza1) == 'C' && Character.toUpperCase(pieza2) == 'D'){
                         contadorCero ++;
                     }
-                    if(pieza1 == 'D' && pieza2 == 'C'){
+                    if(Character.toUpperCase(pieza1) == 'D' && Character.toUpperCase(pieza2) == 'C'){
                      contadorX ++;               
                     }                                  
                 }            
