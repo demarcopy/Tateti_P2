@@ -102,7 +102,13 @@ public class Partida {
                 break;
             case "H":
                 System.out.println("Brinda ayuda");
-                //Metodo en Partida que controle esto            
+                //Metodo en Partida que controle esto   
+                if(j== jugadorUno){
+                    jugadaGanadoraAyuda(j, "blanco");
+                }else{
+                    jugadaGanadoraAyuda(j,"negro");
+                }
+                
                 break;
 
             case "B":
@@ -442,12 +448,59 @@ public class Partida {
 
     // ===================== Métodos para jugada de ayuda =====================    
     
-    public void jugadaGanadoraAyuda(){
+    public void jugadaGanadoraAyuda(Jugador jugadorAyudado, String colorJugador){
         String[][] tableroJugadas = Tablero.getTableroJugadas();
     
-        
-    
+        jugadaGanadoraAyudaHorizontal(jugadorAyudado,colorJugador);
   
+    }
+    
+
+// ===================== ESTO TODAVIA NO ESTA FUNCIONAL (WIP) =====================  
+    public void jugadaGanadoraAyudaHorizontal(Jugador jugadorAyudado, String colorJugador){
+        String[][] tableroJugadas = Tablero.getTableroJugadas();
+        String nombreJugadorAyudado = jugadorAyudado.getNombre();
+ 
+        
+        for(int i = 0; i < tableroJugadas.length; i++){
+            boolean otroJugadorOcupa = false;
+            int contadorCero = 0;
+            int contadorX = 0;
+            String jugadaGanadora = "";   
+                    
+            for(int j = 0; j < tableroJugadas[0].length && !otroJugadorOcupa; j = j+2){
+                char pieza1 = tableroJugadas[i][j].charAt(2);
+                char pieza2 = tableroJugadas[i][j].charAt(2);
+                String jugador = tableroJugadas[i][j].substring(3);
+                
+                System.out.println(jugador);
+                if(jugador.equals(nombreJugadorAyudado)){
+                    if(colorJugador.equals("blanco")){
+                        if (pieza1 == 'C' && pieza2 == 'D') {
+                         contadorCero++;
+                        }else{
+                           jugadaGanadora = jugadaGanadora + "A"+j+"C" + "  ";
+                           jugadaGanadora = jugadaGanadora + "A"+j+"D" + "  ";
+                        }                   
+                    }else{
+                        if (pieza1 == 'D' && pieza2 == 'C'){
+                            contadorX++;
+                        }   
+                         else{
+                           jugadaGanadora = jugadaGanadora + "A"+j+"D" + "  ";
+                           jugadaGanadora = jugadaGanadora + "A"+j+"C" + "  ";
+                        }                         
+                    
+                    }          
+                }else{
+                    otroJugadorOcupa = true;
+                }
+  
+            }
+        System.out.println(jugadaGanadora);
+        }
+    
+
     }
     
 }
