@@ -369,9 +369,9 @@ public class Partida {
                     char pieza1 = tableroJugadas[i][colIzq].charAt(2);
                     char pieza2 = tableroJugadas[i][colDer].charAt(2);
 
-                    if (pieza1 == 'C' && pieza2 == 'D') {
+                    if (Character.toUpperCase(pieza1) == 'C' && Character.toUpperCase(pieza2) == 'D') {
                         contadorCero++;
-                    } else if (pieza1 == 'D' && pieza2 == 'C') {
+                    } else if (Character.toUpperCase(pieza1) == 'D' && Character.toUpperCase(pieza2) == 'C') {
                         contadorX++;
                     } else {
                         // Si la ficha no forma CD o DC, se corta la secuencia
@@ -420,9 +420,9 @@ public class Partida {
                     char pieza1 = tableroJugadas[fila][colIzq].charAt(2);
                     char pieza2 = tableroJugadas[fila][colDer].charAt(2);
 
-                    if (pieza1 == 'C' && pieza2 == 'D') {
+                    if (Character.toUpperCase(pieza1) == 'C' && Character.toUpperCase(pieza2) == 'D') {
                         contadorCero++;
-                    } else if (pieza1 == 'D' && pieza2 == 'C') {
+                    } else if (Character.toUpperCase(pieza1) == 'D' && Character.toUpperCase(pieza2) == 'C') {
                         contadorX++;
                     } else {
                         contadorCero = contadorX = 0;
