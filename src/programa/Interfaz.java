@@ -60,13 +60,15 @@ public class Interfaz {
                     break;
 
                 case 2:
+                    Jugador nuevoJugador = new Jugador("Mauro",25);
+                    sys.registrarJugador(nuevoJugador);
+                    Jugador nuevoJugador2 = new Jugador("Rodrigo",25);
+                    sys.registrarJugador(nuevoJugador2);
+                    
                     if (validarCantidadJugadores()) {
                     System.out.println("Comienzo de partida común seleccionado.");
                     // Lógica de partida común
-                    //Jugador nuevoJugador = new Jugador("Mauro",25);
-                    //sys.registrarJugador(nuevoJugador);
-                    //Jugador nuevoJugador2 = new Jugador("Rodrigo",25);
-                    //sys.registrarJugador(nuevoJugador2);
+                    
                     imprimirListaJugadoresRegistrados();
                     Jugador [] jugadoresPartida = jugadoresSeleccionados();
  

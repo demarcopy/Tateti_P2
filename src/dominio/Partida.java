@@ -356,11 +356,10 @@ public class Partida {
     public String validacionGanadorVertical(){
         String[][] tableroJugadas = Tablero.getTableroJugadas();
         String piezaGanadora = "";
-        for(int j = 0; j <  6; j = j+2){
+        for(int j = 0; j <  5; j++){
             int contadorCero = 0;
             int contadorX = 0;
-            
-            for(int i = 0; i < 3; i++){            
+            for(int i = 0; i < 3; i++){     
                 if (tableroJugadas[i][j] != null && tableroJugadas[i][j+1] != null){
                     char pieza1 = (char)tableroJugadas[i][j].charAt(2);
                     char pieza2 = (char)tableroJugadas[i][j+1].charAt(2);
@@ -372,12 +371,12 @@ public class Partida {
                     }                                  
                 }            
             }
-        if(contadorCero == 3){
-            piezaGanadora = "O";
-        }
-        if(contadorX == 3){
-            piezaGanadora = "X";
-        }
+            if(contadorCero == 3){
+                piezaGanadora = "O";
+            }
+            if(contadorX == 3){
+                piezaGanadora = "X";
+             }
         
         }
             
@@ -486,16 +485,147 @@ public class Partida {
 
     // ===================== Métodos para jugada de ayuda =====================    
     
-    public void jugadaGanadoraAyuda(Jugador jugadorAyudado, String colorJugador){
-        String[][] tableroJugadas = Tablero.getTableroJugadas();
-    
-        jugadaGanadoraAyudaHorizontal(jugadorAyudado,colorJugador);
-  
-    }
-    
+    // Función principal que intenta encontrar jugada ganadora
+    public void jugadaGanadoraAyuda(Jugador jugadorAyudado, String colorJugador) {
+        // Intentamos encontrar jugada ganadora horizontal
+        boolean encontradaHorizontal = jugadaGanadoraAyudaHorizontal(jugadorAyudado, colorJugador);
+        if (encontradaHorizontal) return;
 
+        // Intentamos encontrar jugada ganadora vertical
+        boolean encontradaVertical = jugadaGanadoraAyudaVertical(jugadorAyudado, colorJugador);
+        if (encontradaVertical) return;
+
+        System.out.println("No se encontró jugada ganadora inmediata para " + jugadorAyudado.getNombre());
+    }
+
+    // Verifica jugada ganadora horizontal
+    public boolean jugadaGanadoraAyudaHorizontal(Jugador jugadorAyudado, String colorJugador) {
+        String[][] tableroOriginal = Tablero.getTableroJugadas();
+        String[][] tableroCopia = copiarTablero(tableroOriginal);
+
+        char fichaPrimera, fichaSegunda;
+        if (colorJugador.equalsIgnoreCase("blanco")) {
+            fichaPrimera = 'C';
+            fichaSegunda = 'D';
+        } else {
+            fichaPrimera = 'D';
+            fichaSegunda = 'C';
+        }
+
+        for (int i = 0; i < tableroCopia.length; i++) {
+            for (int j = 0; j <= 4; j += 2) {
+                for (int k = 0; k < 2; k++) {
+                    int col = j + k;
+                    if (tableroCopia[i][col] == null) {
+                        char fichaAColocar;
+                        if (k == 0) fichaAColocar = fichaPrimera;
+                        else fichaAColocar = fichaSegunda;
+
+                        tableroCopia[i][col] = "X" + (col + 1) + fichaAColocar;
+
+                        if (filaCompleta(tableroCopia, i, fichaPrimera, fichaSegunda)) {
+                            char fila = (char) ('A' + i);
+                            System.out.println("Jugada recomendada para ganar horizontal: " + fila + (col + 1) + fichaAColocar);
+                            return true;
+                        }
+
+                        tableroCopia[i][col] = null;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+        // Verifica jugada ganadora vertical
+    public boolean jugadaGanadoraAyudaVertical(Jugador jugadorAyudado, String colorJugador) {
+    String[][] tableroOriginal = Tablero.getTableroJugadas();
+    String[][] tableroCopia = copiarTablero(tableroOriginal);
+
+    char fichaPrimera, fichaSegunda;
+    if (colorJugador.equalsIgnoreCase("blanco")) {
+        fichaPrimera = 'C';
+        fichaSegunda = 'D';
+    } else {
+        fichaPrimera = 'D';
+        fichaSegunda = 'C';
+    }
+
+    int filas = tableroCopia.length;
+    int columnas = tableroCopia[0].length;
+
+    // Recorremos todas las columnas
+    for (int j = 0; j < columnas; j++) {
+        // Recorremos todas las filas
+        for (int i = 0; i <= filas - 2; i += 2) { // cada par de filas
+            if (tableroCopia[i][j] == null || tableroCopia[i + 1][j] == null) {
+                // Intentamos colocar fichas para completar el par
+                for (int k = 0; k < 2; k++) {
+                    int fila = i + k;
+                    if (tableroCopia[fila][j] == null) {
+                        char fichaAColocar = (k == 0) ? fichaPrimera : fichaSegunda;
+                        tableroCopia[fila][j] = "X" + (fila + 1) + fichaAColocar;
+
+                        if (columnaCompleta(tableroCopia, j, fichaPrimera, fichaSegunda)) {
+                            char filaChar = (char) ('A' + fila);
+                            System.out.println("Jugada recomendada para ganar vertical: " + filaChar + (j + 1) + fichaAColocar);
+                            return true;
+                        }
+
+                        // Limpiamos la celda para seguir probando
+                        tableroCopia[fila][j] = null;
+                    }
+                }
+            }
+        }
+    }
+
+    return false;
+}
+
+    // Método auxiliar para copiar tablero
+    private String[][] copiarTablero(String[][] tableroOriginal) {
+        String[][] copia = new String[tableroOriginal.length][tableroOriginal[0].length];
+        for (int i = 0; i < tableroOriginal.length; i++) {
+            for (int j = 0; j < tableroOriginal[0].length; j++) {
+                copia[i][j] = tableroOriginal[i][j];
+            }
+        }
+        return copia;
+    }
+
+    // Verifica si una fila tiene 3 pares completos CD/DC
+    private boolean filaCompleta(String[][] tablero, int fila, char ficha1, char ficha2) {
+        int contadorPares = 0;
+        for (int j = 0; j <= 4; j += 2) {
+            if (tablero[fila][j] != null && tablero[fila][j + 1] != null) {
+                char p1 = Character.toUpperCase(tablero[fila][j].charAt(2));
+                char p2 = Character.toUpperCase(tablero[fila][j + 1].charAt(2));
+                if (p1 == ficha1 && p2 == ficha2) {
+                    contadorPares++;
+                }
+            }
+        }
+        return contadorPares == 3;
+    }
+
+    // Verifica si una columna tiene 3 pares completos CD/DC
+    private boolean columnaCompleta(String[][] tablero, int columna, char ficha1, char ficha2) {
+        int contadorPares = 0;
+        int filas = tablero.length;
+        for (int i = 0; i <= filas - 2; i ++) {
+            if (tablero[i][columna] != null && tablero[i + 1][columna] != null) {
+                char p1 = Character.toUpperCase(tablero[i][columna].charAt(2));
+                char p2 = Character.toUpperCase(tablero[i + 1][columna].charAt(2));
+                if (p1 == ficha1 && p2 == ficha2) {
+                    contadorPares++;
+                }
+            }
+        }
+        return contadorPares == 3;
+    }
 // ===================== ESTO TODAVIA NO ESTA FUNCIONAL (WIP) =====================  
-    public void jugadaGanadoraAyudaHorizontal(Jugador jugadorAyudado, String colorJugador){
+    /*public void jugadaGanadoraAyudaHorizontal(Jugador jugadorAyudado, String colorJugador){
         String[][] tableroJugadas = Tablero.getTableroJugadas();
         String nombreJugadorAyudado = jugadorAyudado.getNombre();
  
@@ -540,5 +670,5 @@ public class Partida {
     
 
     }
-    
+    */
 }
