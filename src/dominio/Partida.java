@@ -60,6 +60,7 @@ public class Partida {
     public void empiezaJuego(Jugador jugadorUno, Jugador jugadorDos, Tablero t, boolean partidaNueva){      
        // Tablero tab = new Tablero();
         t.generarTablero();  
+        t.limpiarMatrizJugadas();
         this.setPartidaActiva(); 
         
         if(partidaNueva){

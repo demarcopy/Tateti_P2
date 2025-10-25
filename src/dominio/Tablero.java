@@ -93,6 +93,14 @@ public class Tablero {
         }   
 
         }
+    
+    public void limpiarMatrizJugadas() {
+        for (int i = 0; i < tableroJugadas.length; i++) {
+            for (int j = 0; j < tableroJugadas[0].length; j++) {
+                tableroJugadas[i][j] = null; // o "" si preferís vacío en vez de null
+            }
+        }
+    }    
 
     // ===================== Métodos para agregar fichas =====================
     public void agregarFichaBlanca(String codigo) {

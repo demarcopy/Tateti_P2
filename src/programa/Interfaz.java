@@ -62,10 +62,10 @@ public class Interfaz {
                 case 2:
                     System.out.println("Comienzo de partida común seleccionado.");
                     // Lógica de partida común
-                    Jugador nuevoJugador = new Jugador("Mauro",25);
-                    sys.registrarJugador(nuevoJugador);
-                    Jugador nuevoJugador2 = new Jugador("Rodrigo",25);
-                    sys.registrarJugador(nuevoJugador2);
+                    //Jugador nuevoJugador = new Jugador("Mauro",25);
+                    //sys.registrarJugador(nuevoJugador);
+                    //Jugador nuevoJugador2 = new Jugador("Rodrigo",25);
+                    //sys.registrarJugador(nuevoJugador2);
                     imprimirListaJugadoresRegistrados();
                     Jugador [] jugadoresPartida = jugadoresSeleccionados();
  
@@ -76,10 +76,10 @@ public class Interfaz {
                     System.out.println("Continuación de partida seleccionado.");
                     // Lógica de continuación de partida
                     // Pedir jugadores y secuencia de movimientos
-                    Jugador nuevoJugador3 = new Jugador("Mauro",25);                    
-                    sys.registrarJugador(nuevoJugador3);
-                    Jugador nuevoJugador4 = new Jugador("Rodrigo",25);
-                    sys.registrarJugador(nuevoJugador4);
+                    //Jugador nuevoJugador3 = new Jugador("Mauro",25);                    
+                    //sys.registrarJugador(nuevoJugador3);
+                    //Jugador nuevoJugador4 = new Jugador("Rodrigo",25);
+                    //sys.registrarJugador(nuevoJugador4);
                     imprimirListaJugadoresRegistrados();
                     Jugador [] jugadoresPartidaGuardada = jugadoresSeleccionados();
                     
@@ -97,9 +97,8 @@ public class Interfaz {
 
                 case 4:
                     System.out.println("Mostrar ranking e invictos seleccionado.");
-                    // Lógica para ranking e invictos
-                    // Ordenar jugadores y mostrar listas
                     sys.mostrarJugadoresMasVictorias();
+                    sys.mostrarJugadoresInvictos();
                     break;
 
                 case 5:
