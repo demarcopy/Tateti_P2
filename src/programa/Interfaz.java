@@ -23,7 +23,6 @@ public class Interfaz {
     
     public void menu() {
         int opcion = 0;
-        System.setOut(new java.io.PrintStream(System.out, true, java.nio.charset.StandardCharsets.UTF_8));
 
         do {
             System.out.println("=====================================");
