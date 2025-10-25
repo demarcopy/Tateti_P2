@@ -5,6 +5,7 @@ import dominio.Jugador;
 import dominio.Partida;
 import dominio.Tablero;
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 
 public class Interfaz {
     private final Sistema sys;
@@ -178,39 +179,62 @@ public class Interfaz {
  
     public Jugador[] jugadoresSeleccionados(){
         Jugador[] jugadoresSeleccionados= new Jugador[2];
-        System.out.println("Seleccione dos jugadores para comenzar la partida:");    
-        System.out.println("Indique el numero del primer jugador:");    
-        int jugador1 = in.nextInt();
-        in.nextLine(); // limpiar buffer
-        while (jugador1 < 1 || jugador1 > sys.getListaJugadores().size()) {
-            System.out.println("Ese numero no esta en la lista de jugadores\nIndique el numero del primer jugador:");
-            jugador1 = in.nextInt();
+        
+        boolean primerJugadorValido = false;
+        boolean segundoJugadorValido = false;
+        
+        int jugador1 = 0; // declaradas al inicio
+        int jugador2 = 0;
+        
+        System.out.println("Seleccione dos jugadores para comenzar la partida:");   
+        
+        //Primer Jugador
+        while(!primerJugadorValido){
+            System.out.println("Indique el numero del primer jugador:");  
+            try{    
+                jugador1 = in.nextInt();
+                in.nextLine(); // limpiar buffer
+                while (jugador1 < 1 || jugador1 > sys.getListaJugadores().size()) {
+                    System.out.println("Ese numero no esta en la lista de jugadores\nIndique el numero del primer jugador:");
+                    jugador1 = in.nextInt();
+                    in.nextLine(); // limpiar buffer
+                }    
+                 primerJugadorValido = true;
+            } catch(InputMismatchException  e){
+            System.out.println("Debe ingresar un número entero.");
             in.nextLine(); // limpiar buffer
+            }
         }
+        
         Jugador jugadorNumeroUno = sys.getListaJugadores().get(jugador1 - 1);
         jugadoresSeleccionados[0] = jugadorNumeroUno;
         
-        System.out.println("Indique el numero del segundo jugador:");    
-        int jugador2 = in.nextInt();
-        in.nextLine(); // limpiar buffer
-        while (jugador2==jugador1) {
-            System.out.println("El segundo jugador no puede ser el mismo que el primero\nIndique el numero del segundo jugador:");
-            jugador2 = in.nextInt();
-            in.nextLine(); // limpiar buffer
-        }
-        while (jugador2 < 1 || jugador2 > sys.getListaJugadores().size()) {
-            
-            System.out.println("Ese numero no esta en la lista de jugadores\nIndique el numero del segundo jugador:");
-            jugador2 = in.nextInt();
-            in.nextLine(); // limpiar buffer
-            if (jugador2==jugador1) {
+        
+        
+        //Segundo Jugador  
+        while(!segundoJugadorValido){
+            System.out.println("Indique el numero del segundo jugador:");          
+            try{
+                jugador2 = in.nextInt();
+                in.nextLine(); // limpiar buffer
+                while (jugador2 < 1 || jugador2 > sys.getListaJugadores().size()) {
+                    System.out.println("Ese numero no esta en la lista de jugadores\nIndique el numero del segundo jugador:");
+                    jugador2 = in.nextInt();
+                    in.nextLine(); // limpiar buffer                                           
+                }
                 while (jugador2==jugador1) {
                     System.out.println("El segundo jugador no puede ser el mismo que el primero\nIndique el numero del segundo jugador:");
                     jugador2 = in.nextInt();
                     in.nextLine(); // limpiar buffer
                 }
+                 segundoJugadorValido = true;          
+            } catch(InputMismatchException  e){
+            System.out.println("Debe ingresar un número entero.");
+            in.nextLine(); // limpiar buffer
             }
+        
         }
+        
         Jugador jugadorNumeroDos = sys.getListaJugadores().get(jugador2 - 1);
         jugadoresSeleccionados[1] = jugadorNumeroDos;
 
