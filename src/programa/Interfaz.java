@@ -102,6 +102,7 @@ public class Interfaz {
                     break;
 
                 case 4:
+                    System.out.println();
                     System.out.println("Mostrar ranking e invictos seleccionado.");
                     sys.mostrarJugadoresMasVictorias();
                     sys.mostrarJugadoresInvictos();
