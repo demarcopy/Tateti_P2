@@ -159,7 +159,7 @@ public class Partida {
                                t.agregarFichaBlanca(accion); // ficha blanca
                                t.agregarEnMatrizJugadas(accion, j);
                                t.mostrarTablero(t.getBordes());
-                               hayGanador();      
+                               hayGanador(j);      
                                j=jugadorDos;                               
                             }else{
                                 System.out.println("Jugada Invalida: El otro jugador ya jugo en esta celda");
@@ -168,7 +168,7 @@ public class Partida {
                             t.agregarFichaBlanca(accion); // ficha blanca
                             t.agregarEnMatrizJugadas(accion, j);
                             t.mostrarTablero(t.getBordes());
-                            hayGanador();
+                            hayGanador(j);
                             j=jugadorDos;                           
                         }
                     }else{
@@ -178,7 +178,7 @@ public class Partida {
                                t.agregarFichaNegra(accion); // ficha blanca
                                t.agregarEnMatrizJugadas(accion, j);
                                t.mostrarTablero(t.getBordes());
-                               hayGanador();
+                               hayGanador(j);
                                j=jugadorUno;                              
                             }else{
                                 System.out.println("Jugada Invalida: El otro jugador ya jugo en esta celda");
@@ -187,7 +187,7 @@ public class Partida {
                             t.agregarFichaNegra(accion); // ficha blanca
                             t.agregarEnMatrizJugadas(accion, j);
                             t.mostrarTablero(t.getBordes());
-                            hayGanador();
+                            hayGanador(j);
                             j=jugadorUno;                           
                         }                        
                         
@@ -246,7 +246,7 @@ public class Partida {
     
     }
 
-    public boolean hayGanador(){
+    public boolean hayGanador(Jugador jugadorEnTurno){
         boolean ganadorConfirmado = false;   
         
         Jugador jugador1 = this.getJugadoresPartida().get(0);
@@ -262,7 +262,35 @@ public class Partida {
         String letraGanadoraDiagonalDesc = this.validacionGanadorDiagonalDesc(); 
         String letraGanadoraDiagonalAsc = this.validacionGanadorDiagonalAsc(); 
         
+        boolean jugadorBlancoJugadaVictoria = fichaGanadoraBlanco(letraGanadoraHorizontal, letraGanadoraVertical, letraGanadoraDiagonalDesc, letraGanadoraDiagonalAsc);
+        boolean jugadorNegroJugadaVictoria = fichaGanadoraNegro(letraGanadoraHorizontal, letraGanadoraVertical, letraGanadoraDiagonalDesc, letraGanadoraDiagonalAsc);
         
+        if(jugadorBlancoJugadaVictoria && jugadorNegroJugadaVictoria){
+            ganadorConfirmado = true;
+            this.setPartidaActiva();
+            this.setJugadorGanador(jugadorEnTurno);
+            if(jugadorEnTurno == jugador1){
+                jugador2.pierdeInvicto();  
+            }else jugador1.pierdeInvicto();
+        }else{
+            if(jugadorBlancoJugadaVictoria){
+                ganadorConfirmado = true;
+                this.setPartidaActiva();
+                this.setJugadorGanador(jugador1);
+                jugador2.pierdeInvicto();            
+            }
+            if(jugadorNegroJugadaVictoria){
+                ganadorConfirmado = true;
+                this.setPartidaActiva();
+                this.setJugadorGanador(jugador2);
+                jugador1.pierdeInvicto();            
+            }
+        
+        
+        }
+        
+        
+        /*
         if(fichaGanadoraBlanco(letraGanadoraHorizontal, letraGanadoraVertical, letraGanadoraDiagonalDesc, letraGanadoraDiagonalAsc)){
             //System.out.println("Hay ganador!! Jugador blanco -  " + jugador1.getNombre());
             ganadorConfirmado = true;
@@ -279,7 +307,7 @@ public class Partida {
             this.setJugadorGanador(jugador2);
             jugador1.pierdeInvicto();
         }
-                   
+        */           
         return ganadorConfirmado;
     }
     
