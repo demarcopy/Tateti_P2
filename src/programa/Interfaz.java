@@ -60,6 +60,7 @@ public class Interfaz {
                     break;
 
                 case 2:
+                    if (validarCantidadJugadores()) {
                     System.out.println("Comienzo de partida común seleccionado.");
                     // Lógica de partida común
                     //Jugador nuevoJugador = new Jugador("Mauro",25);
@@ -70,8 +71,13 @@ public class Interfaz {
                     Jugador [] jugadoresPartida = jugadoresSeleccionados();
  
                     juego.empiezaJuego(jugadoresPartida[0], jugadoresPartida[1],tablero, true);                  
-                    break;  
-
+                    break; 
+                    }
+                    else{
+                        System.out.println("Para comenzar una partida debe haber al menos dos jugadores registrados");  
+                        break; 
+                    }
+                    
                 case 3:
                     System.out.println("Continuación de partida seleccionado.");
                     // Lógica de continuación de partida
@@ -176,13 +182,35 @@ public class Interfaz {
         System.out.println("Indique el numero del primer jugador:");    
         int jugador1 = in.nextInt();
         in.nextLine(); // limpiar buffer
-
+        while (jugador1 < 1 || jugador1 > sys.getListaJugadores().size()) {
+            System.out.println("Ese numero no esta en la lista de jugadores\nIndique el numero del primer jugador:");
+            jugador1 = in.nextInt();
+            in.nextLine(); // limpiar buffer
+        }
+        Jugador jugadorNumeroUno = sys.getListaJugadores().get(jugador1 - 1);
+        jugadoresSeleccionados[0] = jugadorNumeroUno;
+        
         System.out.println("Indique el numero del segundo jugador:");    
         int jugador2 = in.nextInt();
         in.nextLine(); // limpiar buffer
-        
-        Jugador jugadorNumeroUno = sys.getListaJugadores().get(jugador1 - 1);
-        jugadoresSeleccionados[0] = jugadorNumeroUno;
+        while (jugador2==jugador1) {
+            System.out.println("El segundo jugador no puede ser el mismo que el primero\nIndique el numero del segundo jugador:");
+            jugador2 = in.nextInt();
+            in.nextLine(); // limpiar buffer
+        }
+        while (jugador2 < 1 || jugador2 > sys.getListaJugadores().size()) {
+            
+            System.out.println("Ese numero no esta en la lista de jugadores\nIndique el numero del segundo jugador:");
+            jugador2 = in.nextInt();
+            in.nextLine(); // limpiar buffer
+            if (jugador2==jugador1) {
+                while (jugador2==jugador1) {
+                    System.out.println("El segundo jugador no puede ser el mismo que el primero\nIndique el numero del segundo jugador:");
+                    jugador2 = in.nextInt();
+                    in.nextLine(); // limpiar buffer
+                }
+            }
+        }
         Jugador jugadorNumeroDos = sys.getListaJugadores().get(jugador2 - 1);
         jugadoresSeleccionados[1] = jugadorNumeroDos;
 
@@ -195,5 +223,15 @@ public class Interfaz {
         return jugadoresSeleccionados;
     }
     
+    
+    public boolean validarCantidadJugadores(){
+        boolean cantidadValida= false;
+        if (sys.getListaJugadores().size()>=2) {
+            cantidadValida= true;
+        }
+        return cantidadValida;
+    }
 
 }
+
+
