@@ -77,6 +77,8 @@ public class Partida {
         while(this.getPartidaActiva()){
             
             System.out.println("\nJugador "+ j.getNombre() + " ingrese su comando:");
+            System.out.println("Para colocar una ficha ingrese Fila(A,B,C), Columna(del 1 al 6) y orientacion (C,D o I para inverir)");
+            System.out.println("Para rendirse ingrese X \nPara pedir ayuda ingrese H \nPara mostrar los titulos de los bordes ingrese B \nPara ocultar los titulos de los bordes ingrese N \nPara proponer un empate ingrese T");
             String accion = in.nextLine();   
             switch (accion.toUpperCase()) {
                 

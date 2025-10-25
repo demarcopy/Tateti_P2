@@ -166,13 +166,13 @@ public class Interfaz {
     
     public void imprimirListaJugadoresRegistrados(){
         ArrayList<Jugador>jugadoresRegistrados = sys.getListaJugadores();
-        System.out.println("La lista de jugadores registrados es:");
+        System.out.println("La lista de jugadores registrados es:\n");
         
         for(int i = 0; i < jugadoresRegistrados.size(); i++){
             String nombre = jugadoresRegistrados.get(i).getNombre();
             int numero = jugadoresRegistrados.get(i).getNumero();
             
-            System.out.println("Jugador"+ " - " + numero + " " + nombre);
+            System.out.println(numero + " - " + nombre);
         }
         
     }
@@ -186,7 +186,7 @@ public class Interfaz {
         int jugador1 = 0; // declaradas al inicio
         int jugador2 = 0;
         
-        System.out.println("Seleccione dos jugadores para comenzar la partida:");   
+        System.out.println("\nSeleccione dos jugadores para comenzar la partida:");   
         
         //Primer Jugador
         while(!primerJugadorValido){
@@ -239,7 +239,7 @@ public class Interfaz {
         jugadoresSeleccionados[1] = jugadorNumeroDos;
 
           
-        System.out.println("Jugadores seleccionados: " + jugadorNumeroUno.getNombre() + " " + jugadorNumeroDos.getNombre());
+        System.out.println("Jugadores seleccionados: \nJugador 1-" + jugadorNumeroUno.getNombre() + " juega con fichas blancas\nJugador 2-" + jugadorNumeroDos.getNombre()+ " juega con fichas negras");
         
         juego.setJugadorPartida(sys.getListaJugadores().get(jugador1-1));
         juego.setJugadorPartida(sys.getListaJugadores().get(jugador2-1));
