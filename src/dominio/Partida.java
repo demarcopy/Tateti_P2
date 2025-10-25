@@ -26,9 +26,7 @@ public class Partida {
     public boolean getPartidaActiva(){
         return this.partidaActiva;
     }
-    
-    
-    
+     
     public void setJugadorPartida(Jugador unJugador){
         jugadoresPartida.add(unJugador);
     }
@@ -39,6 +37,8 @@ public class Partida {
     
     public void setJugadorGanador(Jugador jugadorGanador){
         this.ganador = jugadorGanador;
+        jugadorGanador.setVictoria();
+        
     }
     
     public Jugador getJugadorGanador(){
@@ -90,8 +90,10 @@ public class Partida {
                 if(this.confirmacionResultado(confirmacionRendirse)){
                     if(j == jugadorUno){
                         this.setJugadorGanador(jugadorDos);
+                        jugadorUno.pierdeInvicto();
                     }else{
                         this.setJugadorGanador(jugadorUno);
+                        jugadorDos.pierdeInvicto();
                     }                 
                     System.out.println("La partida termina. Resultado: Gana el jugador  " + this.getJugadorGanador().getNombre()); // Cambiar esto para mostrar el nombre del ganador.
                     this.setPartidaActiva();
@@ -156,7 +158,7 @@ public class Partida {
                                t.agregarFichaBlanca(accion); // ficha blanca
                                t.agregarEnMatrizJugadas(accion, j);
                                t.mostrarTablero(t.getBordes());
-                               this.hayGanador();
+                               hayGanador();      
                                j=jugadorDos;                               
                             }else{
                                 System.out.println("Jugada Invalida: El otro jugador ya jugo en esta celda");
@@ -165,7 +167,7 @@ public class Partida {
                             t.agregarFichaBlanca(accion); // ficha blanca
                             t.agregarEnMatrizJugadas(accion, j);
                             t.mostrarTablero(t.getBordes());
-                            this.hayGanador();
+                            hayGanador();
                             j=jugadorDos;                           
                         }
                     }else{
@@ -175,7 +177,7 @@ public class Partida {
                                t.agregarFichaNegra(accion); // ficha blanca
                                t.agregarEnMatrizJugadas(accion, j);
                                t.mostrarTablero(t.getBordes());
-                               this.hayGanador();
+                               hayGanador();
                                j=jugadorUno;                              
                             }else{
                                 System.out.println("Jugada Invalida: El otro jugador ya jugo en esta celda");
@@ -184,7 +186,7 @@ public class Partida {
                             t.agregarFichaNegra(accion); // ficha blanca
                             t.agregarEnMatrizJugadas(accion, j);
                             t.mostrarTablero(t.getBordes());
-                            this.hayGanador();
+                            hayGanador();
                             j=jugadorUno;                           
                         }                        
                         
@@ -265,6 +267,7 @@ public class Partida {
             ganadorConfirmado = true;
             this.setPartidaActiva();
             this.setJugadorGanador(jugador1);
+            jugador2.pierdeInvicto();
         
         }
         
@@ -273,6 +276,7 @@ public class Partida {
             ganadorConfirmado = true;
             this.setPartidaActiva();
             this.setJugadorGanador(jugador2);
+            jugador1.pierdeInvicto();
         }
                    
         return ganadorConfirmado;

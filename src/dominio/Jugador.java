@@ -4,10 +4,14 @@ public class Jugador implements Comparable<Jugador>{
     private String nombre;
     private int edad;
     private int numero;
+    private boolean invicto;
+    private int victorias;
     
     public Jugador(String unNombre, int unaEdad){
         this.nombre = unNombre;
         this.edad = unaEdad;
+        this.invicto = true;
+        this.victorias = 0;
     }
     
     
@@ -20,6 +24,13 @@ public class Jugador implements Comparable<Jugador>{
     public int getNumero(){
         return this.numero;
     }
+    public boolean getInvicto(){
+        return this.invicto;
+    }
+    public int getVictorias(){
+        return this.victorias;
+    }
+    
     
     public void setNombre(String unNombre){
         this.nombre = unNombre;
@@ -29,6 +40,12 @@ public class Jugador implements Comparable<Jugador>{
     }    
     public void setNumero(int unNumero){
         this.numero = unNumero;
+    }
+    public void pierdeInvicto(){
+        this.invicto = false;
+    }
+    public void setVictoria() {
+        this.victorias++;
     }
     
     

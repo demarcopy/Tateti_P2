@@ -99,6 +99,7 @@ public class Interfaz {
                     System.out.println("Mostrar ranking e invictos seleccionado.");
                     // Lógica para ranking e invictos
                     // Ordenar jugadores y mostrar listas
+                    sys.mostrarJugadoresMasVictorias();
                     break;
 
                 case 5:
