@@ -1017,76 +1017,170 @@ public boolean jugadaGanadoraAyudaHorizontalInvertir(Jugador jugadorAyudado, Str
     return hayJugadaGanadora;
 }
 
-public boolean jugadaGanadoraAyudaVerticalInvertir(Jugador jugadorAyudado, String colorJugador) {
-    String[][] tableroOriginal = Tablero.getTableroJugadas();
-    String[][] tableroCopia = copiarTablero(tableroOriginal);
-    boolean hayJugadaGanadora = false;
+        public boolean jugadaGanadoraAyudaVerticalInvertir(Jugador jugadorAyudado, String colorJugador) {
+            String[][] tableroOriginal = Tablero.getTableroJugadas();
+            String[][] tableroCopia = copiarTablero(tableroOriginal);
+            boolean hayJugadaGanadora = false;
 
-    char fichaPrimera, fichaSegunda;
-    if (colorJugador.equalsIgnoreCase("blanco")) {
-        fichaPrimera = 'C';
-        fichaSegunda = 'D';
-    } else {
-        fichaPrimera = 'D';
-        fichaSegunda = 'C';
-    }
-
-    int filas = tableroCopia.length;
-    int columnas = tableroCopia[0].length;
-
-    for (int j = 0; j < columnas - 1; j++) { // recorremos columna por columna
-        int contadorO = 0;
-        int contadorX = 0;
-        boolean hayNull = false;
-        String filasCorrectas = "";
-        String columnasCorrectas = ""; // solo guardaremos la primera pareja de columnas
-
-        for (int i = 0; i < filas; i++) {
-            String actual = tableroCopia[i][j];
-            String siguiente = tableroCopia[i][j + 1];
-
-            if (actual == null || siguiente == null) {
-                contadorO = 0;
-                contadorX = 0;
-                hayNull = true;
-                filasCorrectas = "";
-                columnasCorrectas = "";
-                continue;
+            char fichaPrimera, fichaSegunda;
+            if (colorJugador.equalsIgnoreCase("blanco")) {
+                fichaPrimera = 'C';
+                fichaSegunda = 'D';
+            } else {
+                fichaPrimera = 'D';
+                fichaSegunda = 'C';
             }
 
-            char ficha1 = actual.charAt(2);
-            char ficha2 = siguiente.charAt(2);
+            int filas = tableroCopia.length;
+            int columnas = tableroCopia[0].length;
 
-            if (Character.toUpperCase(ficha1) == 'C' && Character.toUpperCase(ficha2) == 'D') {
-                contadorO++;
-                filasCorrectas += (char)('A' + i);
-                if (columnasCorrectas.isEmpty()) columnasCorrectas = "" + j + (j + 1);
-            } else if (Character.toUpperCase(ficha1) == 'D' && Character.toUpperCase(ficha2) == 'C') {
-                contadorX++;
-                filasCorrectas += (char)('A' + i);
-                if (columnasCorrectas.isEmpty()) columnasCorrectas = "" + j + (j + 1);
+            for (int j = 0; j < columnas - 1; j++) { // recorremos columna por columna
+                int contadorO = 0;
+                int contadorX = 0;
+                boolean hayNull = false;
+                String filasCorrectas = "";
+                String columnasCorrectas = ""; // solo guardaremos la primera pareja de columnas
+
+                for (int i = 0; i < filas; i++) {
+                    String actual = tableroCopia[i][j];
+                    String siguiente = tableroCopia[i][j + 1];
+
+                    if (actual == null || siguiente == null) {
+                        contadorO = 0;
+                        contadorX = 0;
+                        hayNull = true;
+                        filasCorrectas = "";
+                        columnasCorrectas = "";
+                        continue;
+                    }
+
+                    char ficha1 = actual.charAt(2);
+                    char ficha2 = siguiente.charAt(2);
+
+                    if (Character.toUpperCase(ficha1) == 'C' && Character.toUpperCase(ficha2) == 'D') {
+                        contadorO++;
+                        filasCorrectas += (char)('A' + i);
+                        if (columnasCorrectas.isEmpty()) columnasCorrectas = "" + j + (j + 1);
+                    } else if (Character.toUpperCase(ficha1) == 'D' && Character.toUpperCase(ficha2) == 'C') {
+                        contadorX++;
+                        filasCorrectas += (char)('A' + i);
+                        if (columnasCorrectas.isEmpty()) columnasCorrectas = "" + j + (j + 1);
+                    }
+                }
+
+                // IF listo para completar la lógica de jugada ganadora
+                if (colorJugador.equalsIgnoreCase("blanco") && contadorO == 2 && !hayNull) {
+                    char pieza1 =0;
+                    char pieza2 =0;
+                    int filaIncorrecta=0;
+                    if (filasCorrectas.equals("AB")) {
+                        filaIncorrecta=2;
+                        pieza1 = (char)tableroCopia[filaIncorrecta][j].charAt(2);
+                        pieza2 = (char)tableroCopia[filaIncorrecta][j+1].charAt(2);
+                        if (Character.toUpperCase(pieza1) == 'C') {
+                                int col= j+2;
+                                System.out.println("Jugada ganadora : C" + col +"I");
+                                hayJugadaGanadora= true;
+                            }
+                        if (Character.toUpperCase(pieza2) == 'D') {
+                                int col= j+1;
+                                System.out.println("Jugada ganadora : C" + col +"I");
+                                hayJugadaGanadora= true;
+                         }    
+                    
+                    }
+                    if (filasCorrectas.equals("BC")) {
+                        filaIncorrecta=0;
+                        pieza1 = (char)tableroCopia[filaIncorrecta][j].charAt(2);
+                        pieza2 = (char)tableroCopia[filaIncorrecta][j+1].charAt(2);
+                        if (Character.toUpperCase(pieza1) == 'C') {
+                                int col= j+2;
+                                System.out.println("Jugada ganadora : A" + col +"I");
+                                hayJugadaGanadora= true;
+                            }
+                        if (Character.toUpperCase(pieza2) == 'D') {
+                                int col= j+1;
+                                System.out.println("Jugada ganadora : A" + col +"I");
+                                hayJugadaGanadora= true;
+                         }    
+                    
+                    }
+                    if (filasCorrectas.equals("AC")) {
+                        filaIncorrecta=1;
+                        pieza1 = (char)tableroCopia[filaIncorrecta][j].charAt(2);
+                        pieza2 = (char)tableroCopia[filaIncorrecta][j+1].charAt(2);
+                        if (Character.toUpperCase(pieza1) == 'C') {
+                                int col= j+2;
+                                System.out.println("Jugada ganadora : B" + col +"I");
+                                hayJugadaGanadora= true;
+                            }
+                        if (Character.toUpperCase(pieza2) == 'D') {
+                                int col= j+1;
+                                System.out.println("Jugada ganadora : B" + col +"I");
+                                hayJugadaGanadora= true;
+                         }    
+                    
+                    }
+                }
+                if (colorJugador.equalsIgnoreCase("negro") && contadorX == 2 && !hayNull) {
+                    char pieza1 =0;
+                    char pieza2 =0;
+                    int filaIncorrecta=0;
+                    if (filasCorrectas.equals("AB")) {
+                        filaIncorrecta=2;
+                        pieza1 = (char)tableroCopia[filaIncorrecta][j].charAt(2);
+                        pieza2 = (char)tableroCopia[filaIncorrecta][j+1].charAt(2);
+                        if (Character.toUpperCase(pieza1) == 'D') {
+                                int col= j+2;
+                                System.out.println("Jugada ganadora : C" + col +"I");
+                                hayJugadaGanadora= true;
+                            }
+                        if (Character.toUpperCase(pieza2) == 'C') {
+                                int col= j+1;
+                                System.out.println("Jugada ganadora : C" + col +"I");
+                                hayJugadaGanadora= true;
+                         }    
+                    
+                    }
+                    if (filasCorrectas.equals("BC")) {
+                        filaIncorrecta=0;
+                        pieza1 = (char)tableroCopia[filaIncorrecta][j].charAt(2);
+                        pieza2 = (char)tableroCopia[filaIncorrecta][j+1].charAt(2);
+                        if (Character.toUpperCase(pieza1) == 'D') {
+                                int col= j+2;
+                                System.out.println("Jugada ganadora : A" + col +"I");
+                                hayJugadaGanadora= true;
+                            }
+                        if (Character.toUpperCase(pieza2) == 'C') {
+                                int col= j+1;
+                                System.out.println("Jugada ganadora : A" + col +"I");
+                                hayJugadaGanadora= true;
+                         }    
+                    
+                    }
+                    if (filasCorrectas.equals("AC")) {
+                        filaIncorrecta=1;
+                        pieza1 = (char)tableroCopia[filaIncorrecta][j].charAt(2);
+                        pieza2 = (char)tableroCopia[filaIncorrecta][j+1].charAt(2);
+                        if (Character.toUpperCase(pieza1) == 'D') {
+                                int col= j+2;
+                                System.out.println("Jugada ganadora : B" + col +"I");
+                                hayJugadaGanadora= true;
+                            }
+                        if (Character.toUpperCase(pieza2) == 'C') {
+                                int col= j+1;
+                                System.out.println("Jugada ganadora : B" + col +"I");
+                                hayJugadaGanadora= true;
+                         }    
+                    
+                    }
+                }
             }
+
+         return hayJugadaGanadora;   
         }
-
-        // IF listo para completar la lógica de jugada ganadora
-        if (colorJugador.equalsIgnoreCase("blanco") && contadorO == 2 && !hayNull) {
-            hayJugadaGanadora = true;
-            System.out.println("Filas correctas: " + filasCorrectas);
-            System.out.println("Columnas correctas: " + columnasCorrectas);
-            // if(...) { ... lógica para jugada ganadora blanca ... }
-        }
-
-        if (colorJugador.equalsIgnoreCase("negro") && contadorX == 2 && !hayNull) {
-            hayJugadaGanadora = true;
-            System.out.println("Filas correctas: " + filasCorrectas);
-            System.out.println("Columnas correctas: " + columnasCorrectas);
-            // if(...) { ... lógica para jugada ganadora negra ... }
-        }
-    }
-
-    return hayJugadaGanadora;
-}
-
+        
+    
 
 /*
 if(contadorCero == 2 && colorJugador.equalsIgnoreCase("blanco")){
