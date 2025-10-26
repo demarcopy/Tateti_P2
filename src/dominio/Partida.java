@@ -51,7 +51,7 @@ public class Partida {
         char segundo = unaJugada.charAt(1);
         char tercero = unaJugada.charAt(2);
 
-        if((unaJugada.length() == 3) &&(primero=='A'|| primero=='B'|| primero=='C')&&((segundo >= '1') && (segundo <= '6'))&&(tercero=='C'|| tercero=='D')){
+        if((unaJugada.length() == 3) &&(primero=='A'|| primero=='B'|| primero=='C')&&((segundo >= '1') && (segundo <= '6'))&&(tercero=='C'|| tercero=='D' || tercero=='I')){
             valido = true;
         }
         return valido;
@@ -156,13 +156,20 @@ public class Partida {
                     //String jugada = in.nextLine();
                     if (j==jugadorUno) {
                         if(t.celdaYaOcupada(accion)){
-                            if(t.jugadorCeldaValido(accion, j)){
-                               t.limpiarFicha(accion);
-                               t.agregarFichaBlanca(accion); // ficha blanca
-                               t.agregarEnMatrizJugadas(accion, j);
-                               t.mostrarTablero(t.getBordes());
-                               hayGanador(j);      
-                               j=jugadorDos;                               
+                            if(t.jugadorCeldaValido(accion, j)){ //Valida si jugo el otro jugador aca
+                               if(jugadaDeInvertir(accion)){
+                                 t.invertirCelda(accion,j,"Blanco");
+                                 t.mostrarTablero(t.getBordes());
+                                 hayGanador(j);  
+                                 j=jugadorDos;
+                               }
+                               
+                               else{
+                                   System.out.println("Ya hay ficha en esta celda, solo puede invertirla");
+                               }
+                                
+                                
+                             
                             }else{
                                 System.out.println("Jugada Invalida: El otro jugador ya jugo en esta celda");
                             }   
@@ -176,12 +183,15 @@ public class Partida {
                     }else{
                        if(t.celdaYaOcupada(accion)){
                             if(t.jugadorCeldaValido(accion, j)){
-                               t.limpiarFicha(accion);
-                               t.agregarFichaNegra(accion); // ficha blanca
-                               t.agregarEnMatrizJugadas(accion, j);
-                               t.mostrarTablero(t.getBordes());
-                               hayGanador(j);
-                               j=jugadorUno;                              
+                                if(t.jugadorCeldaValido(accion, j)){
+                                    t.invertirCelda(accion,j,"Negro");
+                                    t.mostrarTablero(t.getBordes());
+                                    hayGanador(j);  
+                                    j=jugadorUno;                                
+                                }
+                               else{
+                                   System.out.println("Ya hay ficha en esta celda, solo puede invertirla");
+                               }                                                                                          
                             }else{
                                 System.out.println("Jugada Invalida: El otro jugador ya jugo en esta celda");
                             }   
@@ -223,6 +233,11 @@ public class Partida {
          
 
         
+    }
+    
+    public boolean jugadaDeInvertir(String codigo){
+       char jugada = Character.toUpperCase(codigo.charAt(2)); 
+        return jugada == 'I';
     }
             
     public boolean confirmacionValidarInput(String confirmacion){

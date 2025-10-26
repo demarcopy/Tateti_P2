@@ -196,6 +196,44 @@ public class Tablero {
         }           
     }
     
+    public void invertirCelda(String codigo, Jugador unJugador, String color){
+        char filaChar = Character.toUpperCase(codigo.charAt(0));        
+        int filaCelda = filaChar - 'A';//Si se ingresa un caracter distinto a A, B o C deberia dar mensaje de error y pedir jugada nuevamente      
+        // Columna: '1'-'6' -> 0-5
+        int colCelda = Character.getNumericValue(codigo.charAt(1)) - 1;// Si no esta entre 1 y 6 deberia dar mensaje de error y pedir jugada nuevamente  
+        String jugadaIngresada;      
+        limpiarFicha(codigo);             
+        char fichaActual = this.tableroJugadas[filaCelda][colCelda].charAt(2);       
+        String nuevaJugada;      
+        if (fichaActual == 'C') {
+            nuevaJugada = "" + filaChar + codigo.charAt(1) + "D";
+        } else {
+            nuevaJugada = "" + filaChar + codigo.charAt(1) + "C";
+        }
+        if(color.equals("Blanco")){
+            agregarFichaBlanca(nuevaJugada);
+        }else{
+            agregarFichaNegra(nuevaJugada);
+        }            
+        this.tableroJugadas[filaCelda][colCelda] = nuevaJugada+unJugador.getNombre();  
+    }
+    
+    public void mostrarMatrizJugadas() {
+        System.out.println("\n=== MATRIZ DE JUGADAS ===");
+        for (int i = 0; i < tableroJugadas.length; i++) {
+            for (int j = 0; j < tableroJugadas[i].length; j++) {
+                String valor = tableroJugadas[i][j];
+                if (valor == null) {
+                    System.out.print("[    ] "); // celda vacía
+                } else {
+                    System.out.print("[" + valor + "] ");
+                }
+            }
+            System.out.println();
+        }
+    }
+    
+    
    // ===================== Métodos para cargar partida =====================
     public void cargarTablero(Jugador jugadorUno, Jugador jugadorDos){
         String[][] tableroJugadas = Tablero.getTableroJugadas();
