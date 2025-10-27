@@ -7,13 +7,15 @@ import java.util.Scanner;
 import java.util.Set;
 import java.util.List;
 import java.util.ArrayList;
-
+import java.util.HashMap;
+import java.util.Map;
 
 
 public class Partida {
     private final ArrayList<Jugador> jugadoresPartida; 
     private boolean partidaActiva = false;
     private Jugador ganador;
+    private Map<String, List<String>> jugadasGanadoras = new HashMap<>();
     
     Scanner in = new Scanner(System.in);
     
@@ -272,20 +274,27 @@ public class Partida {
             ganadorConfirmado = true;
             this.setPartidaActiva();
             this.setJugadorGanador(jugadorEnTurno);
-            if(jugadorEnTurno == jugador1){
-                jugador2.pierdeInvicto();  
-            }else jugador1.pierdeInvicto();
+            if(jugadorEnTurno.getNombre().equals(jugador1.getNombre())){
+                jugador2.pierdeInvicto();
+                System.out.println("Ambas jugadas ganadoras");
+                aplicarJugadaGanadora("Blanco");
+            }else {
+                jugador1.pierdeInvicto();
+                aplicarJugadaGanadora("Negro");
+            }
         }else{
             if(jugadorBlancoJugadaVictoria){
                 ganadorConfirmado = true;
                 this.setPartidaActiva();
                 this.setJugadorGanador(jugador1);
+                aplicarJugadaGanadora("Blanco");
                 jugador2.pierdeInvicto();            
             }
             if(jugadorNegroJugadaVictoria){
                 ganadorConfirmado = true;
                 this.setPartidaActiva();
                 this.setJugadorGanador(jugador2);
+                aplicarJugadaGanadora("Negro");
                 jugador1.pierdeInvicto();            
             }      
         }          
@@ -336,25 +345,13 @@ public class Partida {
             }
             if(contadorCero == 3){
                 piezaGanadora = "O";
-                Tablero t= new Tablero();
-                t.generarTablero();
-                t.setBordes(partidaActiva);
-                for (String codigo : celdasGanadorasO) {
-                    t.dibujarFichaGanadora(codigo, "O");   
-                }
-                t.mostrarTablero(true);
+                jugadasGanadoras.put("Blanco",celdasGanadorasO);
                 break;
                 
             }
             if(contadorX == 3){
                 piezaGanadora = "X";
-                Tablero t= new Tablero();
-                t.generarTablero();
-                t.setBordes(partidaActiva);
-                for (String codigo : celdasGanadorasX) {
-                    t.dibujarFichaGanadora(codigo, "X");
-                }
-                t.mostrarTablero(true);
+                jugadasGanadoras.put("Negro",celdasGanadorasX);
                 break;
             }       
         }            
@@ -391,25 +388,13 @@ public class Partida {
 
         if (contadorO == 3) {
             piezaGanadora = "O";
-            Tablero t= new Tablero();
-            t.generarTablero();
-            t.setBordes(partidaActiva);
-            for (String codigo : celdasGanadorasO) {
-                t.dibujarFichaGanadora(codigo, "O");   
-            }
-            t.mostrarTablero(true);
+            jugadasGanadoras.put("Blanco",celdasGanadorasO);
             break;
         }
 
         if (contadorX == 3) {
             piezaGanadora = "X";
-            Tablero t= new Tablero();
-            t.generarTablero();
-            t.setBordes(partidaActiva);
-            for (String codigo : celdasGanadorasX) {
-                t.dibujarFichaGanadora(codigo, "X");
-            }
-            t.mostrarTablero(true);
+            jugadasGanadoras.put("Negro",celdasGanadorasX);
             break;
         }
     }
@@ -468,26 +453,14 @@ public class Partida {
             
             if (contadorO == 3) {
                 piezaGanadora = "O";
-                Tablero t = new Tablero();
-                t.generarTablero();
-                t.setBordes(partidaActiva);
-                for (String codigo : celdasGanadorasO) {
-                    t.dibujarFichaGanadora(codigo, "O");   
-                }
-                t.mostrarTablero(true);
+                jugadasGanadoras.put("Blanco",celdasGanadorasO);
                 break;
             }
 
             
             if (contadorX == 3) {
                 piezaGanadora = "X";
-                Tablero t = new Tablero();
-                t.generarTablero();
-                t.setBordes(partidaActiva);
-                for (String codigo : celdasGanadorasX) {
-                    t.dibujarFichaGanadora(codigo, "X");
-                }
-                t.mostrarTablero(true);
+                jugadasGanadoras.put("Negro",celdasGanadorasX);
                 break;
             }
         }
@@ -547,26 +520,14 @@ public class Partida {
 
             if (contadorO == 3) {
                 piezaGanadora = "O";
-                Tablero t = new Tablero();
-                t.generarTablero();
-                t.setBordes(partidaActiva);
-                for (String codigo : celdasGanadorasO) {
-                    t.dibujarFichaGanadora(codigo, "O");   
-                }
-                t.mostrarTablero(true);
+                jugadasGanadoras.put("Blanco",celdasGanadorasO);
                 break;
             }
 
 
             if (contadorX == 3) {
                 piezaGanadora = "X";
-                Tablero t = new Tablero();
-                t.generarTablero();
-                t.setBordes(partidaActiva);
-                for (String codigo : celdasGanadorasX) {
-                    t.dibujarFichaGanadora(codigo, "X");
-                }
-                t.mostrarTablero(true);
+                jugadasGanadoras.put("Negro",celdasGanadorasX);
                 break;
             }
         }
@@ -1413,7 +1374,26 @@ public class Partida {
     }
 
 
-
+    public void aplicarJugadaGanadora(String color) {
+        List<String>celdasGanadoras  = jugadasGanadoras.get(color);
+        if (celdasGanadoras == null) return; // nada que hacer si no hay ganadora
+        
+   
+            Tablero t= new Tablero();
+            t.generarTablero();
+            t.setBordes(partidaActiva);
+            for (String codigo : celdasGanadoras) {
+                if(color.equals("Blanco")){
+                    t.dibujarFichaGanadora(codigo, "O");
+                }else{
+                    t.dibujarFichaGanadora(codigo, "X");
+                }
+            }
+            t.mostrarTablero(true);      
+        
+            
+        
+    }    
 
 
     // Método auxiliar para copiar tablero
