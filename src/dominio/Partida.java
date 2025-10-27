@@ -91,7 +91,7 @@ public class Partida {
                 }else{
                     System.out.println("La partida continuará");          
                 }  
-                this.setPartidaActiva();
+                
                 break;
             case "H":
                 System.out.println("Brinda ayuda");  
