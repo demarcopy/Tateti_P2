@@ -147,7 +147,6 @@ public class Partida {
                     confirmacionEmpate = in.nextLine();
                 }
                 if(this.confirmacionResultado(confirmacionEmpate)){
-                    System.out.println("La partida termina, el resultado es: Empate");
                     this.setPartidaActiva();
                 }else{
                     System.out.println("La partida continuará");          
@@ -214,11 +213,11 @@ public class Partida {
             }     
         if(!this.getPartidaActiva()){
             //La logica del juego terminado iria aca- ganadores etc.
-            if(!hayEmpate(t)){
-                System.out.println("Juego terminado, el ganador es: " + this.ganador.getNombre());
+            if(hayEmpate(t) || accion.toUpperCase().equals("T")){
+                System.out.println("Juego terminado, la partida finaliza en empate. ");             
                 break;
-            }else{
-                System.out.println("Juego terminado, la partida finaliza en empate. ");
+            }else{               
+                System.out.println("Juego terminado, el ganador es: " + this.ganador.getNombre());
                 break;
             }
             
