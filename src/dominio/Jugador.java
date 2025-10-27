@@ -1,3 +1,4 @@
+// Trabajo desarrollado por: [Rodrigo Demarco(354653), Mauro López(364110)]
 package dominio;
 
 public class Jugador implements Comparable<Jugador>{
@@ -13,8 +14,7 @@ public class Jugador implements Comparable<Jugador>{
         this.invicto = true;
         this.victorias = 0;
     }
-    
-    
+       
     public String getNombre(){
         return this.nombre;
     }
@@ -29,9 +29,7 @@ public class Jugador implements Comparable<Jugador>{
     }
     public int getVictorias(){
         return this.victorias;
-    }
-    
-    
+    }  
     public void setNombre(String unNombre){
         this.nombre = unNombre;
     }
@@ -47,11 +45,9 @@ public class Jugador implements Comparable<Jugador>{
     public void setVictoria() {
         this.victorias++;
     }
-    
-    
+      
     @Override
     public int compareTo(Jugador otroJugador) {
         return this.nombre.compareTo(otroJugador.getNombre());
-    }
-    
+    }   
 }

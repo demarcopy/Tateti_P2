@@ -1,3 +1,4 @@
+// Trabajo desarrollado por: [Rodrigo Demarco(354653), Mauro López(364110)]
 package programa;
 import java.util.Scanner;
 import dominio.Sistema;
@@ -12,7 +13,6 @@ public class Interfaz {
     private Partida juego = new Partida();
     private Tablero tablero = new Tablero();
     
-    
     Scanner in = new Scanner(System.in);
     public Interfaz(Sistema sys) {
         this.sys = sys;
@@ -23,7 +23,6 @@ public class Interfaz {
     
     public void menu() {
         int opcion = 0;
-
         do {
             System.out.println("=====================================");
             System.out.println("   Trabajo desarrollado por: [Rodrigo Demarco(354653), Mauro López(364110)]");
@@ -58,17 +57,10 @@ public class Interfaz {
                     System.out.println("Registrar jugador seleccionado.");
                     registrarJugador();
                     break;
-
-                case 2:
-                    Jugador nuevoJugador = new Jugador("Mauro",25);
-                    sys.registrarJugador(nuevoJugador);
-                    Jugador nuevoJugador2 = new Jugador("Rodrigo",25);
-                    sys.registrarJugador(nuevoJugador2);
-                    
+                case 2:                
                     if (validarCantidadJugadores()) {
                     System.out.println("Comienzo de partida común seleccionado.");
-                    // Lógica de partida común
-                    
+                    // Lógica de partida común               
                     imprimirListaJugadoresRegistrados();
                     Jugador [] jugadoresPartida = jugadoresSeleccionados();
  
@@ -78,31 +70,19 @@ public class Interfaz {
                     else{
                         System.out.println("Para comenzar una partida debe haber al menos dos jugadores registrados");  
                         break; 
-                    }
-                    
+                    }                 
                 case 3:
                     System.out.println("Continuación de partida seleccionado.");
-                    // Lógica de continuación de partida
-                    // Pedir jugadores y secuencia de movimientos
-                    //Jugador nuevoJugador3 = new Jugador("Mauro",25);                    
-                    //sys.registrarJugador(nuevoJugador3);
-                    //Jugador nuevoJugador4 = new Jugador("Rodrigo",25);
-                    //sys.registrarJugador(nuevoJugador4);
-                    imprimirListaJugadoresRegistrados();
-                    Jugador [] jugadoresPartidaGuardada = jugadoresSeleccionados();
-                    
-                    juego.empiezaJuego(jugadoresPartidaGuardada[0], jugadoresPartidaGuardada[1],tablero, false);
-                    
-                    
-                    /*
-                    tablero.generarTablero();
-                    tablero.cargarTablero(jugadoresPartidaGuardada[0], jugadoresPartidaGuardada[1]);
-                    */
-                    
-                    
-                    
-                    break;
+                    if (validarCantidadJugadores()) {
+                       imprimirListaJugadoresRegistrados();
+                       Jugador [] jugadoresPartidaGuardada = jugadoresSeleccionados();
 
+                       juego.empiezaJuego(jugadoresPartidaGuardada[0], jugadoresPartidaGuardada[1],tablero, false);              
+                    }else{
+                        System.out.println("Para continuar una partida debe haber al menos dos jugadores registrados");  
+                        break;                    
+                    }               
+                    break;
                 case 4:
                     System.out.println();
                     System.out.println("Mostrar ranking e invictos seleccionado.");
@@ -119,11 +99,8 @@ public class Interfaz {
                     System.out.println(" Opción no válida.");
                     break;
             }
-
-            System.out.println(); // separación visual
-
+            System.out.println();
         } while (opcion != 5);
-
         in.close();
     }
 
@@ -133,8 +110,7 @@ public class Interfaz {
             Jugador jugador = sys.getListaJugadores().get(i);
             if(jugador.getNombre().equals(unNombre)){
                 existe = true;
-            }
-        
+            }       
         }
         return existe;
     }
@@ -146,7 +122,6 @@ public class Interfaz {
     public void registrarJugador(){
         System.out.println("Ingrese el nombre del jugador a registrar");
         String nombre = in.nextLine();
-    
         if(jugadorRegistrado(nombre)){
             System.out.println("El jugador ingresado ya existe");
         }else{
@@ -161,35 +136,26 @@ public class Interfaz {
             Jugador nuevoJugador = new Jugador(nombre,edad);
             sys.registrarJugador(nuevoJugador);            
             System.out.println("Jugador registrado");        
- 
-
         }    
     }
     
     public void imprimirListaJugadoresRegistrados(){
         ArrayList<Jugador>jugadoresRegistrados = sys.getListaJugadores();
-        System.out.println("La lista de jugadores registrados es:\n");
-        
+        System.out.println("La lista de jugadores registrados es:\n");       
         for(int i = 0; i < jugadoresRegistrados.size(); i++){
             String nombre = jugadoresRegistrados.get(i).getNombre();
-            int numero = jugadoresRegistrados.get(i).getNumero();
-            
+            int numero = jugadoresRegistrados.get(i).getNumero();      
             System.out.println(numero + " - " + nombre);
-        }
-        
+        }       
     }
  
     public Jugador[] jugadoresSeleccionados(){
-        Jugador[] jugadoresSeleccionados= new Jugador[2];
-        
+        Jugador[] jugadoresSeleccionados= new Jugador[2];      
         boolean primerJugadorValido = false;
-        boolean segundoJugadorValido = false;
-        
+        boolean segundoJugadorValido = false;     
         int jugador1 = 0; // declaradas al inicio
-        int jugador2 = 0;
-        
-        System.out.println("\nSeleccione dos jugadores para comenzar la partida:");   
-        
+        int jugador2 = 0;    
+        System.out.println("\nSeleccione dos jugadores para comenzar la partida:");        
         //Primer Jugador
         while(!primerJugadorValido){
             System.out.println("Indique el numero del primer jugador:");  
@@ -206,13 +172,10 @@ public class Interfaz {
             System.out.println("Debe ingresar un número entero.");
             in.nextLine(); // limpiar buffer
             }
-        }
-        
+        }      
         Jugador jugadorNumeroUno = sys.getListaJugadores().get(jugador1 - 1);
         jugadoresSeleccionados[0] = jugadorNumeroUno;
-        
-        
-        
+            
         //Segundo Jugador  
         while(!segundoJugadorValido){
             System.out.println("Indique el numero del segundo jugador:");          
@@ -233,23 +196,17 @@ public class Interfaz {
             } catch(InputMismatchException  e){
             System.out.println("Debe ingresar un número entero.");
             in.nextLine(); // limpiar buffer
-            }
-        
+            }     
         }
         
         Jugador jugadorNumeroDos = sys.getListaJugadores().get(jugador2 - 1);
-        jugadoresSeleccionados[1] = jugadorNumeroDos;
-
-          
-        System.out.println("Jugadores seleccionados: \nJugador 1-" + jugadorNumeroUno.getNombre() + " juega con fichas blancas\nJugador 2-" + jugadorNumeroDos.getNombre()+ " juega con fichas negras");
-        
+        jugadoresSeleccionados[1] = jugadorNumeroDos;      
+        System.out.println("Jugadores seleccionados: \nJugador 1-" + jugadorNumeroUno.getNombre() + " juega con fichas blancas\nJugador 2-" + jugadorNumeroDos.getNombre()+ " juega con fichas negras");      
         juego.setJugadorPartida(sys.getListaJugadores().get(jugador1-1));
-        juego.setJugadorPartida(sys.getListaJugadores().get(jugador2-1));
-        
+        juego.setJugadorPartida(sys.getListaJugadores().get(jugador2-1));      
         return jugadoresSeleccionados;
     }
-    
-    
+       
     public boolean validarCantidadJugadores(){
         boolean cantidadValida= false;
         if (sys.getListaJugadores().size()>=2) {
@@ -257,7 +214,4 @@ public class Interfaz {
         }
         return cantidadValida;
     }
-
 }
-
-

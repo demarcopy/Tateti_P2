@@ -1,3 +1,4 @@
+// Trabajo desarrollado por: [Rodrigo Demarco(354653), Mauro López(364110)]
 package dominio;
 
 import java.util.Scanner;
@@ -67,7 +68,7 @@ public class Tablero {
            }
            System.out.println();
 
-           // === Filas del tablero ===
+           // FILAS
            for (int i = 0; i < filas; i++) {
                // Mostrar letra solo en el centro vertical de cada bloque de celda
                if (i % (alto + 1) == alto / 2) {
@@ -91,7 +92,6 @@ public class Tablero {
             System.out.println(); 
             }  
         }   
-
         }
     
     public void limpiarMatrizJugadas() {
@@ -143,9 +143,8 @@ public class Tablero {
             colReal = colInicio;
             }
 
-    tableroPartida[filaReal][colReal] = simbolo;
-}
-
+            tableroPartida[filaReal][colReal] = simbolo;
+        }
     }
 
     public void agregarEnMatrizJugadas(String codigo, Jugador jugadorTurno){
@@ -164,10 +163,8 @@ public class Tablero {
         int colCelda = Character.getNumericValue(codigo.charAt(1)) - 1;// Si no esta entre 1 y 6 deberia dar mensaje de error y pedir jugada nuevamente    
         if(tableroJugadas[filaCelda][colCelda] != null){
             celdaOcupada = true;
-        }    
-        
-        return celdaOcupada;
-        
+        }          
+        return celdaOcupada;        
     }
 
     public boolean jugadorCeldaValido(String codigo, Jugador unJugador){
@@ -202,8 +199,8 @@ public class Tablero {
         // Columna: '1'-'6' -> 0-5
         int colCelda = Character.getNumericValue(codigo.charAt(1)) - 1;// Si no esta entre 1 y 6 deberia dar mensaje de error y pedir jugada nuevamente  
         String jugadaIngresada;      
-        limpiarFicha(codigo);             
-        char fichaActual = this.tableroJugadas[filaCelda][colCelda].charAt(2);       
+        limpiarFicha(codigo);    
+        char fichaActual = this.tableroJugadas[filaCelda][colCelda].charAt(2);          
         String nuevaJugada;      
         if (fichaActual == 'C') {
             nuevaJugada = "" + filaChar + codigo.charAt(1) + "D";
@@ -218,22 +215,6 @@ public class Tablero {
         this.tableroJugadas[filaCelda][colCelda] = nuevaJugada+unJugador.getNombre();  
     }
     
-    public void mostrarMatrizJugadas() {
-        System.out.println("\n=== MATRIZ DE JUGADAS ===");
-        for (int i = 0; i < tableroJugadas.length; i++) {
-            for (int j = 0; j < tableroJugadas[i].length; j++) {
-                String valor = tableroJugadas[i][j];
-                if (valor == null) {
-                    System.out.print("[    ] "); // celda vacía
-                } else {
-                    System.out.print("[" + valor + "] ");
-                }
-            }
-            System.out.println();
-        }
-    }
-    
-    
    // ===================== Métodos para cargar partida =====================
     public void cargarTablero(Jugador jugadorUno, Jugador jugadorDos){
         String[][] tableroJugadas = Tablero.getTableroJugadas();
@@ -245,28 +226,18 @@ public class Tablero {
         String[] codigos = codigoEntrada.split(" ");
         boolean jugadorBlanco = true;  
         for(int i = 0; i < codigos.length; i++){        
-
-            System.out.println(codigos[i]);
-            
+            System.out.println(codigos[i]);          
             if(jugadorBlanco){
                 agregarFichaBlanca(codigos[i]);
                 agregarEnMatrizJugadas(codigos[i], jugadorUno);
                 jugadorBlanco = !jugadorBlanco;
-                mostrarTablero(this.getBordes());
-            
+                mostrarTablero(this.getBordes());           
             }else{
                 agregarFichaNegra(codigos[i]);
                 agregarEnMatrizJugadas(codigos[i], jugadorDos); 
                 jugadorBlanco = !jugadorBlanco;
-                mostrarTablero(this.getBordes());
-            
-            }
-            
+                mostrarTablero(this.getBordes());           
+            }           
         }
-        
-        
-
-    }
-
-    
+    }   
 }

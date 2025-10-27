@@ -1,3 +1,4 @@
+// Trabajo desarrollado por: [Rodrigo Demarco(354653), Mauro López(364110)]
 package dominio;
 
 import java.util.ArrayList;
@@ -17,8 +18,7 @@ public class Sistema {
         for(Jugador jugador: registroJugadores){
             jugador.setNumero(numero);
             numero++;
-        }
-        
+        }      
     }
     
     public ArrayList<Jugador> getListaJugadores(){
@@ -68,6 +68,5 @@ public class Sistema {
                 }         
             }              
         }
-    }
-    
+    }    
 }

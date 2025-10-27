@@ -1,4 +1,4 @@
-
+// Trabajo desarrollado por: [Rodrigo Demarco(354653), Mauro López(364110)]
 package programa;
 
 import dominio.Sistema;
@@ -12,10 +12,8 @@ public class Inicio {
             System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8.name()));
         } catch (UnsupportedEncodingException e) {
             e.printStackTrace();
-        }
-        
+        }    
         Sistema sys = new Sistema();
         Interfaz interfaz = new Interfaz(sys);
-    }
-        
+    }        
 }
