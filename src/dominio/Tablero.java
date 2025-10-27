@@ -231,16 +231,16 @@ public class Tablero {
     
     
    // ===================== Métodos para cargar partida =====================
-    public void cargarTablero(Jugador jugadorUno, Jugador jugadorDos){
+    public void cargarTablero(Jugador jugadorUno, Jugador jugadorDos,String codigoEntrada){
         String[][] tableroJugadas = Tablero.getTableroJugadas();
         int largoJugadas = tableroJugadas.length * tableroJugadas[0].length;
         Scanner in = new Scanner(System.in);
         
-        System.out.println("Ingrese el codigo de la jugada completa: Separada por espacios");
-        String codigoEntrada = in.nextLine();
+        
         String[] codigos = codigoEntrada.split(" ");
         boolean jugadorBlanco = true;  
-        for(int i = 0; i < codigos.length; i++){        
+        for(int i = 0; i < codigos.length; i++){
+            
             System.out.println(codigos[i]);          
             if(jugadorBlanco){
                 agregarFichaBlanca(codigos[i]);

@@ -61,7 +61,29 @@ public class Partida {
         if(partidaNueva){   
             System.out.println("Comenzando partida....");              
         }else{
-            t.cargarTablero(jugadorUno, jugadorDos);       
+            boolean comprobarCodigo=true;
+            do {                
+                System.out.println("Ingrese el codigo de la jugada completa: Separada por espacios");
+                String codigoEntrada = in.nextLine();
+                String [] codigos = codigoEntrada.split(" ");
+            
+                for (int i = 0; i < codigos.length; i++) {
+                    String texto= codigos[i];
+                    if (texto.length()!=3) {
+                        comprobarCodigo= false;
+                    } else 
+                    if (!(this.jugadaValida(codigos[i].toUpperCase()))) {
+                    System.out.println("Se detecto una jugada invalida, reingrese nuevamente");
+                    comprobarCodigo= false;    
+                    } 
+                }
+                if (comprobarCodigo) {
+                t.cargarTablero(jugadorUno, jugadorDos, codigoEntrada); 
+                }
+            } while (!comprobarCodigo);
+            
+    
+                   
         }
         Jugador j=jugadorUno;  
         while(this.getPartidaActiva()){           
