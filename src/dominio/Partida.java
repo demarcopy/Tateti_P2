@@ -5,6 +5,9 @@ package dominio;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Set;
+import java.util.List;
+import java.util.ArrayList;
+
 
 
 public class Partida {
@@ -312,6 +315,8 @@ public class Partida {
         for(int i = 0; i <  tableroJugadas.length; i++){
             int contadorCero = 0;
             int contadorX = 0;
+            List<String> celdasGanadorasO = new ArrayList<>();
+            List<String> celdasGanadorasX = new ArrayList<>();
             for(int j = 0; j < 6; j = j + 2){            
                 if (tableroJugadas[i][j] != null && tableroJugadas[i][j+1] != null){
                     char pieza1 = (char)tableroJugadas[i][j].charAt(2);
@@ -319,49 +324,99 @@ public class Partida {
                     
                     if(Character.toUpperCase(pieza1) == 'C' && Character.toUpperCase(pieza2) == 'D'){
                         contadorCero ++;
-                    }
-                   if(Character.toUpperCase(pieza1) == 'D' && Character.toUpperCase(pieza2) == 'C'){
-                    contadorX ++;               
-                   }                                  
-                }            
-            }
-            if(contadorCero == 3){
-                piezaGanadora = "O";
-            }
-            if(contadorX == 3){
-                piezaGanadora = "X";
-            }       
-        }            
-       return piezaGanadora;     
-    }
-
-    public String validacionGanadorVertical(){
-        String[][] tableroJugadas = Tablero.getTableroJugadas();
-        String piezaGanadora = "";
-        for(int j = 0; j <  5; j++){
-            int contadorCero = 0;
-            int contadorX = 0;
-            for(int i = 0; i < 3; i++){     
-                if (tableroJugadas[i][j] != null && tableroJugadas[i][j+1] != null){
-                    char pieza1 = (char)tableroJugadas[i][j].charAt(2);
-                    char pieza2 = (char)tableroJugadas[i][j+1].charAt(2);
-                    if(Character.toUpperCase(pieza1) == 'C' && Character.toUpperCase(pieza2) == 'D'){
-                        contadorCero ++;
+                        celdasGanadorasO.add("" + (char) ('A' + i) + (j + 1));
+                        celdasGanadorasO.add("" + (char) ('A' + i) + (j + 2));
                     }
                     if(Character.toUpperCase(pieza1) == 'D' && Character.toUpperCase(pieza2) == 'C'){
-                     contadorX ++;               
+                        contadorX ++;      
+                        celdasGanadorasX.add("" + (char) ('A' + i) + (j + 1));
+                        celdasGanadorasX.add("" + (char) ('A' + i) + (j + 2));
                     }                                  
                 }            
             }
             if(contadorCero == 3){
                 piezaGanadora = "O";
+                Tablero t= new Tablero();
+                t.generarTablero();
+                t.setBordes(partidaActiva);
+                for (String codigo : celdasGanadorasO) {
+                    t.dibujarFichaGanadora(codigo, "O");   
+                }
+                t.mostrarTablero(true);
+                break;
+                
             }
             if(contadorX == 3){
                 piezaGanadora = "X";
-             }       
-        }           
-       return piezaGanadora;     
+                Tablero t= new Tablero();
+                t.generarTablero();
+                t.setBordes(partidaActiva);
+                for (String codigo : celdasGanadorasX) {
+                    t.dibujarFichaGanadora(codigo, "X");
+                }
+                t.mostrarTablero(true);
+                break;
+            }       
+        }            
+        return piezaGanadora;     
     }
+
+    public String validacionGanadorVertical() {
+    String[][] tableroJugadas = Tablero.getTableroJugadas();
+            
+    String piezaGanadora = "";
+
+    for (int j = 0; j < 5; j++) {
+        int contadorO = 0;
+        int contadorX = 0;
+        List<String> celdasGanadorasO = new ArrayList<>();
+        List<String> celdasGanadorasX = new ArrayList<>();
+
+        for (int i = 0; i < 3; i++) {
+            if (tableroJugadas[i][j] != null && tableroJugadas[i][j + 1] != null) {
+                char pieza1 = tableroJugadas[i][j].charAt(2);
+                char pieza2 = tableroJugadas[i][j + 1].charAt(2);
+
+                if (Character.toUpperCase(pieza1) == 'C' && Character.toUpperCase(pieza2) == 'D') {
+                    contadorO++;
+                    celdasGanadorasO.add("" + (char) ('A' + i) + (j + 1));
+                    celdasGanadorasO.add("" + (char) ('A' + i) + (j + 2));
+                } else if (Character.toUpperCase(pieza1) == 'D' && Character.toUpperCase(pieza2) == 'C') {
+                    contadorX++;
+                    celdasGanadorasX.add("" + (char) ('A' + i) + (j + 1));
+                    celdasGanadorasX.add("" + (char) ('A' + i) + (j + 2));
+                }
+            }
+        }
+
+        if (contadorO == 3) {
+            piezaGanadora = "O";
+            Tablero t= new Tablero();
+            t.generarTablero();
+            t.setBordes(partidaActiva);
+            for (String codigo : celdasGanadorasO) {
+                t.dibujarFichaGanadora(codigo, "O");   
+            }
+            t.mostrarTablero(true);
+            break;
+        }
+
+        if (contadorX == 3) {
+            piezaGanadora = "X";
+            Tablero t= new Tablero();
+            t.generarTablero();
+            t.setBordes(partidaActiva);
+            for (String codigo : celdasGanadorasX) {
+                t.dibujarFichaGanadora(codigo, "X");
+            }
+            t.mostrarTablero(true);
+            break;
+        }
+    }
+
+    return piezaGanadora;
+}
+
          
     public String validacionGanadorDiagonalDesc() {     
         String[][] tableroJugadas = Tablero.getTableroJugadas();
@@ -369,9 +424,11 @@ public class Partida {
 
         // Recorre columnas iniciales posibles
         for (int j = 0; j <= 3; j++) {
-            int contadorCero = 0;
+            int contadorO = 0;
             int contadorX = 0; 
             int iteradorJ = 0;
+            List<String> celdasGanadorasO = new ArrayList<>();
+            List<String> celdasGanadorasX = new ArrayList<>();
 
             // Recorre las tres filas de la diagonal descendente
             for (int i = 0; i < 3; i++) {
@@ -384,32 +441,59 @@ public class Partida {
                     char pieza2 = tableroJugadas[i][colDer].charAt(2);
 
                     if (Character.toUpperCase(pieza1) == 'C' && Character.toUpperCase(pieza2) == 'D') {
-                        contadorCero++;
+                        contadorO++;
+                        // Guarda las coordenadas reales (colIzq y colDer)
+                        celdasGanadorasO.add("" + (char) ('A' + i) + (colIzq + 1));
+                        celdasGanadorasO.add("" + (char) ('A' + i) + (colDer + 1));
+
                     } else if (Character.toUpperCase(pieza1) == 'D' && Character.toUpperCase(pieza2) == 'C') {
                         contadorX++;
+                        celdasGanadorasX.add("" + (char) ('A' + i) + (colIzq + 1));
+                        celdasGanadorasX.add("" + (char) ('A' + i) + (colDer + 1));
                     } else {
-                        // Si la ficha no forma CD o DC, se corta la secuencia
-                        contadorCero = contadorX = 0;
+                        contadorO = contadorX = 0;
+                        celdasGanadorasO.clear();
+                        celdasGanadorasX.clear();
                         break;
                     }
                 } else {
-                    contadorCero = contadorX = 0;
+                    contadorO = contadorX = 0;
+                    celdasGanadorasO.clear();
+                    celdasGanadorasX.clear();
                     break;
                 }
                 iteradorJ++;
             }
 
-            if (contadorCero == 3) {
+            
+            if (contadorO == 3) {
                 piezaGanadora = "O";
+                Tablero t = new Tablero();
+                t.generarTablero();
+                t.setBordes(partidaActiva);
+                for (String codigo : celdasGanadorasO) {
+                    t.dibujarFichaGanadora(codigo, "O");   
+                }
+                t.mostrarTablero(true);
                 break;
             }
+
+            
             if (contadorX == 3) {
                 piezaGanadora = "X";
+                Tablero t = new Tablero();
+                t.generarTablero();
+                t.setBordes(partidaActiva);
+                for (String codigo : celdasGanadorasX) {
+                    t.dibujarFichaGanadora(codigo, "X");
+                }
+                t.mostrarTablero(true);
                 break;
             }
         }
         return piezaGanadora;    
-    }
+}
+
 
     public String validacionGanadorDiagonalAsc() {     
         String[][] tableroJugadas = Tablero.getTableroJugadas();
@@ -417,9 +501,11 @@ public class Partida {
 
         // Recorre columnas iniciales posibles
         for (int j = 0; j <= 3; j++) {
-            int contadorCero = 0;
+            int contadorO = 0;
             int contadorX = 0; 
             int iteradorJ = 0;
+            List<String> celdasGanadorasO = new ArrayList<>();
+            List<String> celdasGanadorasX = new ArrayList<>();
 
             // Empieza desde la fila inferior (2) y sube
             for (int i = 2; i >= 0; i--) {
@@ -433,30 +519,60 @@ public class Partida {
                     char pieza2 = tableroJugadas[fila][colDer].charAt(2);
 
                     if (Character.toUpperCase(pieza1) == 'C' && Character.toUpperCase(pieza2) == 'D') {
-                        contadorCero++;
-                    } else if (Character.toUpperCase(pieza1) == 'D' && Character.toUpperCase(pieza2) == 'C') {
+                        contadorO++;
+                        // Guarda las coordenadas reales
+                        celdasGanadorasO.add("" + (char) ('A' + fila) + (colIzq + 1));
+                        celdasGanadorasO.add("" + (char) ('A' + fila) + (colDer + 1));
+                    } 
+                    else if (Character.toUpperCase(pieza1) == 'D' && Character.toUpperCase(pieza2) == 'C') {
                         contadorX++;
-                    } else {
-                        contadorCero = contadorX = 0;
+                        celdasGanadorasX.add("" + (char) ('A' + fila) + (colIzq + 1));
+                        celdasGanadorasX.add("" + (char) ('A' + fila) + (colDer + 1));
+                    } 
+                    else {
+                        contadorO = contadorX = 0;
+                        celdasGanadorasO.clear();
+                        celdasGanadorasX.clear();
                         break;
                     }
                 } else {
-                    contadorCero = contadorX = 0;
+                    contadorO = contadorX = 0;
+                    celdasGanadorasO.clear();
+                    celdasGanadorasX.clear();
                     break;
                 }
                 iteradorJ++;
             }
-            if (contadorCero == 3) {
+
+
+            if (contadorO == 3) {
                 piezaGanadora = "O";
+                Tablero t = new Tablero();
+                t.generarTablero();
+                t.setBordes(partidaActiva);
+                for (String codigo : celdasGanadorasO) {
+                    t.dibujarFichaGanadora(codigo, "O");   
+                }
+                t.mostrarTablero(true);
                 break;
             }
+
+
             if (contadorX == 3) {
                 piezaGanadora = "X";
+                Tablero t = new Tablero();
+                t.generarTablero();
+                t.setBordes(partidaActiva);
+                for (String codigo : celdasGanadorasX) {
+                    t.dibujarFichaGanadora(codigo, "X");
+                }
+                t.mostrarTablero(true);
                 break;
             }
         }
         return piezaGanadora;    
-    }
+}
+
 
     // ===================== Métodos para jugada de ayuda =====================    
     

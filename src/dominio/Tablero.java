@@ -146,6 +146,58 @@ public class Tablero {
             tableroPartida[filaReal][colReal] = simbolo;
         }
     }
+    
+    public void dibujarFichaGanadora(String codigo, String simbolo) {
+        if (codigo.length() != 2) {
+            System.out.println("Error: el código debe tener 2 caracteres (por ejemplo A3).");
+            return;
+        }
+
+        // --- Fila: A=0, B=1, C=2 ---
+        char filaChar = Character.toUpperCase(codigo.charAt(0));
+        if (filaChar < 'A' || filaChar > 'C') {
+            System.out.println("Error: la fila debe ser A, B o C.");
+            return;
+        }
+        int filaCelda = filaChar - 'A';
+
+        // --- Columna: '1'-'6' -> 0-5 ---
+        char colChar = codigo.charAt(1);
+        if (colChar < '1' || colChar > '6') {
+            System.out.println("Error: la columna debe estar entre 1 y 6.");
+            return;
+        }
+        int colCelda = Character.getNumericValue(colChar) - 1;
+
+        // --- Coordenadas de inicio ---
+        int filaInicio = filaCelda * (alto + 1) + 1;
+        int colInicio = colCelda * (ancho + 1) + 1;
+
+        // --- Dibuja ficha con orientación C y D a la vez ---
+        for (int k = 0; k < alto; k++) {
+            int filaReal = filaInicio + k;
+
+            // Orientación C (no reflejada)
+            int colRealC;
+            if (k != 1) {
+                colRealC = colInicio + 1;
+            } else {
+                colRealC = colInicio;
+            }
+            tableroPartida[filaReal][colRealC] = simbolo;
+
+            // Orientación D (reflejada)
+            int colRealD;
+            if (k == 1) {
+                colRealD = colInicio + 1;
+            } else {
+                colRealD = colInicio;
+            }
+            tableroPartida[filaReal][colRealD] = simbolo;
+        }
+    }
+
+
 
     public void agregarEnMatrizJugadas(String codigo, Jugador jugadorTurno){
         char filaChar = Character.toUpperCase(codigo.charAt(0));        
