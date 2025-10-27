@@ -4,6 +4,7 @@ package dominio;
 
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.Set;
 
 
 public class Partida {
@@ -135,10 +136,10 @@ public class Partida {
                         if(t.celdaYaOcupada(accion.toUpperCase())){
                             if(t.jugadorCeldaValido(accion.toUpperCase(), j)){ //Valida si jugo el otro jugador aca
                                if(jugadaDeInvertir(accion.toUpperCase())){
-                                 System.out.println("Entro en invertir");
                                  t.invertirCelda(accion.toUpperCase(),j,"Blanco");                             
                                  t.mostrarTablero(t.getBordes());
                                  hayGanador(j);  
+                                 hayEmpate(t);
                                  j=jugadorDos;
                                }                             
                                else{
@@ -152,6 +153,7 @@ public class Partida {
                             t.agregarEnMatrizJugadas(accion, j);
                             t.mostrarTablero(t.getBordes());
                             hayGanador(j);
+                            hayEmpate(t);
                             j=jugadorDos;                           
                         }
                     }else{
@@ -160,7 +162,8 @@ public class Partida {
                                 if(jugadaDeInvertir(accion.toUpperCase())){
                                     t.invertirCelda(accion.toUpperCase(),j,"Negro");
                                     t.mostrarTablero(t.getBordes());
-                                    hayGanador(j);  
+                                    hayGanador(j); 
+                                    hayEmpate(t);
                                     j=jugadorUno;                                
                                 }
                                else{
@@ -174,6 +177,7 @@ public class Partida {
                             t.agregarEnMatrizJugadas(accion, j);
                             t.mostrarTablero(t.getBordes());
                             hayGanador(j);
+                            hayEmpate(t);
                             j=jugadorUno;                           
                         }                        
                     }              
@@ -183,7 +187,14 @@ public class Partida {
             }     
         if(!this.getPartidaActiva()){
             //La logica del juego terminado iria aca- ganadores etc.
-            System.out.println("Juego terminado, el ganador es: " + this.ganador.getNombre());
+            if(!hayEmpate(t)){
+                System.out.println("Juego terminado, el ganador es: " + this.ganador.getNombre());
+                break;
+            }else{
+                System.out.println("Juego terminado, la partida finaliza en empate. ");
+                break;
+            }
+            
         }            
         }     
     }
@@ -254,6 +265,15 @@ public class Partida {
             }      
         }          
         return ganadorConfirmado;
+    }
+    
+    public boolean hayEmpate(Tablero unTablero){
+        boolean hayEmpate = false;
+        if(unTablero.tableroEstaLleno()){
+            this.setPartidaActiva();   
+            hayEmpate = true;
+        }
+        return hayEmpate;
     }
     
     public boolean fichaGanadoraBlanco(String horizontal, String vertical, String diagonalDesc, String diagonalAsc){

@@ -215,6 +215,21 @@ public class Tablero {
         this.tableroJugadas[filaCelda][colCelda] = nuevaJugada+unJugador.getNombre();  
     }
     
+    public boolean tableroEstaLleno(){
+        boolean celdaVacia = false;
+        
+        for (int i = 0; i < tableroJugadas.length && !celdaVacia; i++) {
+            for (int j = 0; j < tableroJugadas[0].length; j++) {
+                if(tableroJugadas[i][j] == null){
+                    celdaVacia = true;    
+                }
+            }
+        }
+        
+        return !celdaVacia;
+    }
+    
+    
    // ===================== Métodos para cargar partida =====================
     public void cargarTablero(Jugador jugadorUno, Jugador jugadorDos){
         String[][] tableroJugadas = Tablero.getTableroJugadas();
